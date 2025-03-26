@@ -1,6 +1,11 @@
-namespace DefaultNamespace;
+using System;
+using UnityEngine;
 
-public class BossBaseMono
+namespace Boss.Core
 {
-    
+
+    public class BossBaseMono : MonoBehaviour
+    {
+
+    }
 }

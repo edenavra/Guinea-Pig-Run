@@ -1,4 +1,4 @@
-namespace _Boss.Scripts.Core.Managers
+namespace Boss.Core.Managers
 {
     public class BossCoreManager
     {
