@@ -19,5 +19,4 @@ namespace Boss.Gameplay.Controls
             gameObject.SetActive(false);
         }
     }
-    
 }
