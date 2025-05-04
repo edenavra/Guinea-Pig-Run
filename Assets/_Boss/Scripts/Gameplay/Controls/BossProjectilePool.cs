@@ -1,44 +1,45 @@
 using System.Collections.Generic;
 using Boss.Core;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Boss.Gameplay.Controls
 {
     public class BossProjectilePool: BossBaseMono
     {
-        public GameObject bulletPrefab;
+        public BossBaseProjectile bulletPrefab;
         public int poolSize = 10;
     
-        private Queue<GameObject> bulletQueue = new Queue<GameObject>();
+        private Queue<BossBaseProjectile> bulletQueue = new Queue<BossBaseProjectile>();
 
         void Start()
         {
             for (int i = 0; i < poolSize; i++)
             {
-                GameObject bullet = Instantiate(bulletPrefab);
-                bullet.SetActive(false);
+                BossBaseProjectile bullet = Instantiate<BossBaseProjectile>(bulletPrefab);
+                bullet.GameObject().SetActive(false);
                 bulletQueue.Enqueue(bullet);
             }
         }
 
-        public GameObject GetBullet()
+        public BossBaseProjectile GetBullet()
         {
             if (bulletQueue.Count > 0)
             {
-                GameObject bullet = bulletQueue.Dequeue();
-                bullet.SetActive(true);
+                BossBaseProjectile bullet = bulletQueue.Dequeue();
+                bullet.GameObject().SetActive(true);
                 return bullet;
             }
             else
             {
-                GameObject newBullet = Instantiate(bulletPrefab);
+                BossBaseProjectile newBullet = Instantiate(bulletPrefab);
                 return newBullet;
             }
         }
 
-        public void ReturnBullet(GameObject bullet)
+        public void ReturnBullet(BossBaseProjectile bullet)
         {
-            bullet.SetActive(false);
+            bullet.GameObject().SetActive(false);
             bulletQueue.Enqueue(bullet);
         }
     }

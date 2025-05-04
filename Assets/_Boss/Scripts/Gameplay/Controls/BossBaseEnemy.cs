@@ -36,12 +36,12 @@ namespace Boss.Gameplay.Controls
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Projectile"))
+            /*if (other.CompareTag("Projectile"))
             {
                 // מחיקת האויב והחזרת הכדור לבריכה
                 other.gameObject.SetActive(false);
                 Destroy(gameObject);
-            }
+            }*/
         }
     }
 }
