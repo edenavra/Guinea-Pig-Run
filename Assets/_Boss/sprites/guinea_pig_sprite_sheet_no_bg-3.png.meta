@@ -1,0 +1,530 @@
+fileFormatVersion: 2
+guid: b5767ef97884344338f839ed9f0847cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2830886870431251898
+    second: guinea_pig_sprite_sheet_no_bg-3_0
+  - first:
+      213: 6655803601874170943
+    second: guinea_pig_sprite_sheet_no_bg-3_1
+  - first:
+      213: -6999023908574976046
+    second: guinea_pig_sprite_sheet_no_bg-3_2
+  - first:
+      213: 880615179877146736
+    second: guinea_pig_sprite_sheet_no_bg-3_3
+  - first:
+      213: -3385072778495961027
+    second: guinea_pig_sprite_sheet_no_bg-3_4
+  - first:
+      213: -6624660141059559787
+    second: guinea_pig_sprite_sheet_no_bg-3_5
+  - first:
+      213: -2264062481944886862
+    second: guinea_pig_sprite_sheet_no_bg-3_6
+  - first:
+      213: -8925073835451253407
+    second: guinea_pig_sprite_sheet_no_bg-3_7
+  - first:
+      213: -6999157708280715023
+    second: guinea_pig_sprite_sheet_no_bg-3_8
+  - first:
+      213: 8161924797736157214
+    second: guinea_pig_sprite_sheet_no_bg-3_9
+  - first:
+      213: 8001847506420846051
+    second: guinea_pig_sprite_sheet_no_bg-3_10
+  - first:
+      213: -8533895711161513394
+    second: guinea_pig_sprite_sheet_no_bg-3_11
+  - first:
+      213: -2233952290331751472
+    second: guinea_pig_sprite_sheet_no_bg-3_12
+  - first:
+      213: 3742128325398853048
+    second: guinea_pig_sprite_sheet_no_bg-3_13
+  - first:
+      213: -6210975135455307426
+    second: guinea_pig_sprite_sheet_no_bg-3_14
+  - first:
+      213: 2387268231556318302
+    second: guinea_pig_sprite_sheet_no_bg-3_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_0
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 755
+        width: 159
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd3f572c94594720800000000000000
+      internalID: 2830886870431251898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 754
+        width: 159
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34b978ac1a2e5c50800000000000000
+      internalID: 6655803601874170943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_2
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 755
+        width: 159
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d72cea66d87ede90800000000000000
+      internalID: -6999023908574976046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_3
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 754
+        width: 159
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070e46427d2983c00800000000000000
+      internalID: 880615179877146736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 524
+        width: 217
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3857ea2e3ec501d0800000000000000
+      internalID: -3385072778495961027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_5
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 525
+        width: 227
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59ea47e53ba7014a0800000000000000
+      internalID: -6624660141059559787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_6
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 522
+        width: 245
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1c26e0b2f6490e0800000000000000
+      internalID: -2264062481944886862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_7
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 530
+        width: 237
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d7bcb32a4c32480800000000000000
+      internalID: -8925073835451253407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_8
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 298
+        width: 240
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8adfeb52ffdde90800000000000000
+      internalID: -6999157708280715023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_9
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 298
+        width: 243
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10048c1c5bf44170800000000000000
+      internalID: 8161924797736157214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_10
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 298
+        width: 246
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed4f0759e54c0f60800000000000000
+      internalID: 8001847506420846051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_11
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 297
+        width: 232
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a0df1b013819980800000000000000
+      internalID: -8533895711161513394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 56
+        width: 159
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db0b995a386ff0e0800000000000000
+      internalID: -2233952290331751472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_13
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 56
+        width: 154
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b57353a2e5bee330800000000000000
+      internalID: 3742128325398853048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_14
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 46
+        width: 152
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59176e750f2ec9a0800000000000000
+      internalID: -6210975135455307426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: guinea_pig_sprite_sheet_no_bg-3_15
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 46
+        width: 150
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e544d7deec7412120800000000000000
+      internalID: 2387268231556318302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
