@@ -1,9 +1,8 @@
-using System;
-using UnityEngine;
 using Boss.Core;
 using Boss.Gameplay.Providers;
+using UnityEngine;
 
-namespace Boss.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls.Enemy
 {
     public class BossEnemyAIBase : BossBaseMono
     {

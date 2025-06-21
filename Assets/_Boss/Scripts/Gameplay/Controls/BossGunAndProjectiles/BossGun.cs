@@ -1,3 +1,5 @@
+using _Boss.Scripts.Gameplay.Controls.Enemy;
+using _Boss.Scripts.Gameplay.Controls.Player;
 using Boss.Core;
 using Boss.Gameplay.Controls;
 using Boss.Gameplay.Providers;

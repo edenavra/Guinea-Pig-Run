@@ -1,11 +1,7 @@
-using System;
-using _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles;
-using _Boss.Scripts.Gameplay.Controls.Player;
 using Boss.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace Boss.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls.Player
 {
     public class BossPlayer : BossBaseMono
     {

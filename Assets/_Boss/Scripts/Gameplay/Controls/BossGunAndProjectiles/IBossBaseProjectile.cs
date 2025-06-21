@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Boss.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
 {
     public interface IBossBaseProjectile
     {

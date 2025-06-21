@@ -1,7 +1,7 @@
 using Boss.Core;
 using UnityEngine;
 
-namespace Boss.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls.Enemy
 {
     public class BossBaseEnemy: BossBaseMono
     {

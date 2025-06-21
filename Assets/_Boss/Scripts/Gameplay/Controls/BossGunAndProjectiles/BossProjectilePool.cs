@@ -1,10 +1,8 @@
 using System.Collections.Generic;
-using _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles;
 using Boss.Core;
-using Unity.VisualScripting;
 using UnityEngine;
 
-namespace _Boss.Scripts.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
 {
     public class BossProjectilePool: BossBaseMono
     {
