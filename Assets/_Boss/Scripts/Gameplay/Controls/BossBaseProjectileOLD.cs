@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Boss.Gameplay.Controls
 {
-    public class BossBaseProjectile : BossBaseMono, IBossBaseProjectile
+    /*public class BossBaseProjectileOLD : BossBaseMono, IBossBaseProjectile
     {
        
         [SerializeField] private float speed = 5f;
-        private void OnTriggerEnter2D(Collider2D collision)
+        private virtual void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Enemy"))
             {
@@ -67,5 +67,5 @@ namespace Boss.Gameplay.Controls
             Destroy(_target.gameObject);
             Destroy(gameObject);
         }
-    }
+    }*/
 }

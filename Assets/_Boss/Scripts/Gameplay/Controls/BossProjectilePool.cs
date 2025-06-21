@@ -1,46 +1,79 @@
 using System.Collections.Generic;
+using _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles;
 using Boss.Core;
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace Boss.Gameplay.Controls
+namespace _Boss.Scripts.Gameplay.Controls
 {
     public class BossProjectilePool: BossBaseMono
     {
-        public BossBaseProjectile bulletPrefab;
-        public int poolSize = 10;
-    
-        private Queue<BossBaseProjectile> bulletQueue = new Queue<BossBaseProjectile>();
-
-        void Start()
+        [System.Serializable]
+        protected class ProjectilePoolEntry
         {
-            for (int i = 0; i < poolSize; i++)
+            public ProjectileType poolId;
+            public BossBaseProjectile prefab;
+            public int poolSize;
+        }
+        
+        [SerializeField] private ProjectilePoolEntry[] projectileTypes;
+        
+        private readonly Dictionary<ProjectileType, Queue<BossBaseProjectile>> _pools = new();
+        private readonly Dictionary<ProjectileType, BossBaseProjectile> _loadedPrefabs = new();
+
+        private void Awake()
+        {
+            foreach (var entry in projectileTypes)
             {
-                BossBaseProjectile bullet = Instantiate<BossBaseProjectile>(bulletPrefab);
-                bullet.GameObject().SetActive(false);
-                bulletQueue.Enqueue(bullet);
+                var queue = new Queue<BossBaseProjectile>();
+                for (int i = 0; i < entry.poolSize; i++)
+                {
+                    var bullet = Instantiate(entry.prefab);
+                    bullet.gameObject.SetActive(false);
+                    queue.Enqueue(bullet);
+                }
+
+                _pools[entry.poolId] = queue;
+                _loadedPrefabs[entry.poolId] = entry.prefab;
             }
         }
-
-        public BossBaseProjectile GetBullet()
+        public BossBaseProjectile GetBullet(ProjectileType poolId)
         {
-            if (bulletQueue.Count > 0)
+            if (!_pools.ContainsKey(poolId))
             {
-                BossBaseProjectile bullet = bulletQueue.Dequeue();
-                bullet.GameObject().SetActive(true);
+                Debug.LogWarning($"No pool found for id: {poolId}");
+                return null;
+            }
+
+            var queue = _pools[poolId];
+            if (queue.Count > 0)
+            {
+                var bullet = queue.Dequeue();
+                bullet.gameObject.SetActive(true);
                 return bullet;
+            }
+
+            if (_loadedPrefabs.TryGetValue(poolId, out var prefab))
+            {
+                var newBullet = Instantiate(prefab);
+                return newBullet;
+            }
+
+            Debug.LogWarning($"Prefab not found for type: {poolId}");
+            return null;
+        }
+
+        public void ReturnBullet(ProjectileType poolId, BossBaseProjectile bullet)
+        {
+            bullet.gameObject.SetActive(false);
+            if (_pools.ContainsKey(poolId))
+            {
+                _pools[poolId].Enqueue(bullet);
             }
             else
             {
-                BossBaseProjectile newBullet = Instantiate(bulletPrefab);
-                return newBullet;
+                Destroy(bullet.gameObject);
             }
-        }
-
-        public void ReturnBullet(BossBaseProjectile bullet)
-        {
-            bullet.GameObject().SetActive(false);
-            bulletQueue.Enqueue(bullet);
         }
     }
 }

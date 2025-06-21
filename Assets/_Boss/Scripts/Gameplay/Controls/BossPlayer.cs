@@ -1,29 +1,41 @@
 using System;
+using _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles;
+using _Boss.Scripts.Gameplay.Controls.Player;
 using Boss.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Boss.Gameplay.Controls
 {
     public class BossPlayer : BossBaseMono
     {
-        [SerializeField] private float _speed;
+        [SerializeField] private float speed;
         //[SerializeField] private BossProjectilePool _projectilePool;
         //[SerializeField] private Transform _firePoint;
-        [SerializeField] private float _fireRate = 1.5f;
-        [SerializeField] private BossPlayerGun _gun;
-
+        //[SerializeField] private float _fireRate = 1.5f;
+        [SerializeField] private BossPlayerGun gun;
+        
+        public bool IsStatic => _direction == Vector3.zero;
+        
         private float _lastFireTime;
-        private Vector3 _lastPosition;
-        private bool _isMoving;
+        //private Vector3 _lastPosition;
+        //private bool _isMoving;
         
         private Vector3 _direction;
-        private bool IsStatic => _direction == Vector3.zero;
-        private float _timer;
-
+        //private float _timer;
+        
+        private void Start()
+        {
+            if (gun == null)
+            {
+                gun = GetComponentInChildren<BossPlayerGun>();
+            }
+            gun.Init(this);
+        }
         public void Update()
         {
             CheckInput();
-            CheckShooting();
+            //CheckShooting();
         }
 
         private void CheckInput()
@@ -33,22 +45,22 @@ namespace Boss.Gameplay.Controls
 
             _direction = new Vector3(horizontal, vertical, 0).normalized;
 
-            transform.position += _direction * (Time.deltaTime * _speed);
+            transform.position += _direction * (Time.deltaTime * speed);
 
-            _isMoving = (transform.position != _lastPosition);
-            _lastPosition = transform.position;
+            //_isMoving = (transform.position != _lastPosition);
+            //_lastPosition = transform.position;
         }
 
-        private void CheckShooting()
+        /*private void CheckShooting()
         {
             _timer += Time.deltaTime;
             if (IsStatic && _timer >= _fireRate)
             {
-                _gun.Fire();
+                gun.Fire();
                 _timer = 0;
                 //_lastFireTime = Time.time;
             }
-        }
+        }*/
 
         /*private void Shoot()
         {
