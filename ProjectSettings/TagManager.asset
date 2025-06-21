@@ -8,6 +8,7 @@ TagManager:
   - HayProjectile
   - CarotProjectile
   - Projectile
+  - Hay
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - UI
   - Projectile
   - Enemy
-  - 
+  - PowerUps
   - 
   - 
   - 
