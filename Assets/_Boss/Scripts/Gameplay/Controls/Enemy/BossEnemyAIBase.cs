@@ -2,6 +2,7 @@ using Boss.Core;
 using Boss.Gameplay.Providers;
 using UnityEngine;
 
+
 namespace _Boss.Scripts.Gameplay.Controls.Enemy
 {
     public class BossEnemyAIBase : BossBaseMono
