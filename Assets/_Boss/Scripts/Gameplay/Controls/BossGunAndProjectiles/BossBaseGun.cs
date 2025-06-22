@@ -1,11 +1,12 @@
 using Boss.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
 {
     public abstract class BossBaseGun : BossBaseMono
     {
-        [SerializeField] protected ProjectileType projectileType;
+        [FormerlySerializedAs("projectileType")] [SerializeField] protected BossProjectileType bossProjectileType;
         [SerializeField] protected BossProjectilePool pool;
         [SerializeField] protected float fireRate = 1f;
         
@@ -32,11 +33,11 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
                 Debug.LogWarning($"{name}: Tried to fire but target is null.");
                 return;
             }
-            var bullet = pool.GetBullet(projectileType);
+            var bullet = pool.GetBullet(bossProjectileType);
             if (bullet == null) return;
 
             bullet.transform.position = transform.position;
-            bullet.Setup(projectileType, pool);
+            bullet.Setup(bossProjectileType, pool);
             bullet.FlyTowardsEnemy(target);
             OnAfterFire();
         }

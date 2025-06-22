@@ -12,7 +12,7 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
     public class BossGun : BossBaseMono
     {
         [SerializeField] private float fireRate;
-        [SerializeField] private ProjectileType _projectilePoolId;
+        [FormerlySerializedAs("_projectilePoolId")] [SerializeField] private BossProjectileType bossProjectilePoolId;
         [SerializeField] private BossProjectilePool _pool;
         [SerializeField] private BossEnemiesProvider _provider; //todo:maybe pass trough manager
         
@@ -33,14 +33,14 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
         public void Fire()
         {
             //var projectile = Instantiate(bullet, transform.position, Quaternion.identity);
-            var projectile = _pool.GetBullet(_projectilePoolId);
+            var projectile = _pool.GetBullet(bossProjectilePoolId);
             if (projectile == null)
             {
                 return;
             }
             projectile.transform.position = transform.position;
             projectile.transform.rotation = transform.rotation;
-            projectile.Setup(_projectilePoolId, _pool);
+            projectile.Setup(bossProjectilePoolId, _pool);
             
             //var enemy = BossEnemiesProvider.Instance.GetNearestEnemy(transform.position);
             var enemy = _provider.GetNearestEnemy(transform.position);
@@ -53,7 +53,7 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
                 }
                 else
                 {
-                    _pool.ReturnBullet(_projectilePoolId, projectile);
+                    _pool.ReturnBullet(bossProjectilePoolId, projectile);
                     //Destroy(projectile.gameObject);
                     return;
                 }

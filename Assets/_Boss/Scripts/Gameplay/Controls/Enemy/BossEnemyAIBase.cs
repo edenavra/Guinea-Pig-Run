@@ -136,12 +136,12 @@ namespace _Boss.Scripts.Gameplay.Controls.Enemy
                 Gizmos.DrawWireSphere(_nextLocation, 0.21f);
             }
         }
-        private void OnTriggerEnter2D(Collider2D other)
+        /*private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.gameObject.CompareTag("HayProjectile"))
             {//todo: here
                 // Instantiate VFX on death
-                /*var vfxPrefab = Resources.Load<GameObject>("Enemy");
+                var vfxPrefab = Resources.Load<GameObject>("Enemy");
                 if (vfxPrefab != null)
                 {
                     var vfxInstance = Instantiate(vfxPrefab, transform.position, Quaternion.identity);
@@ -155,11 +155,11 @@ namespace _Boss.Scripts.Gameplay.Controls.Enemy
                         Destroy(vfxInstance, 2f); // fallback
                     }
                 }
-                */
+                
                 Destroy(this.gameObject);
                 //Destroy(other.gameObject);
             }
-        }
+        }*/
     
         private void OnDestroy()
         {

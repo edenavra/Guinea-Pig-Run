@@ -1,4 +1,5 @@
 using _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles;
+using _Boss.Scripts.Gameplay.Controls.Enemy;
 using UnityEngine;
 
 namespace _Boss.Scripts.Gameplay.Controls.Player
@@ -10,8 +11,11 @@ namespace _Boss.Scripts.Gameplay.Controls.Player
             //if (collision.TryGetComponent(out BossEnemy enemy))
             if(collision.CompareTag("Enemy"))
             {
-                //enemy.TakeDamage(1);
-                ReturnToPool();
+                if(collision.TryGetComponent(out BossEnemyHitBox enemy))
+                {
+                    enemy.TakeDamage(1);
+                    ReturnToPool();
+                }
             }
             /*else
             {

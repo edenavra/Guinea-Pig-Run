@@ -9,15 +9,15 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
         [System.Serializable]
         protected class ProjectilePoolEntry
         {
-            public ProjectileType poolId;
+            public BossProjectileType poolId;
             public BossBaseProjectile prefab;
             public int poolSize;
         }
         
         [SerializeField] private ProjectilePoolEntry[] projectileTypes;
         
-        private readonly Dictionary<ProjectileType, Queue<BossBaseProjectile>> _pools = new();
-        private readonly Dictionary<ProjectileType, BossBaseProjectile> _loadedPrefabs = new();
+        private readonly Dictionary<BossProjectileType, Queue<BossBaseProjectile>> _pools = new();
+        private readonly Dictionary<BossProjectileType, BossBaseProjectile> _loadedPrefabs = new();
 
         private void Awake()
         {
@@ -35,7 +35,7 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
                 _loadedPrefabs[entry.poolId] = entry.prefab;
             }
         }
-        public BossBaseProjectile GetBullet(ProjectileType poolId)
+        public BossBaseProjectile GetBullet(BossProjectileType poolId)
         {
             if (!_pools.ContainsKey(poolId))
             {
@@ -61,7 +61,7 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
             return null;
         }
 
-        public void ReturnBullet(ProjectileType poolId, BossBaseProjectile bullet)
+        public void ReturnBullet(BossProjectileType poolId, BossBaseProjectile bullet)
         {
             bullet.gameObject.SetActive(false);
             if (_pools.ContainsKey(poolId))

@@ -15,9 +15,9 @@ namespace _Boss.Scripts.Gameplay.Controls.BossGunAndProjectiles
         private Transform _target;
         private Coroutine _flyRoutine;
         private BossProjectilePool _pool;
-        private ProjectileType _poolId;
+        private BossProjectileType _poolId;
         
-        public void Setup(ProjectileType poolId, BossProjectilePool pool)
+        public void Setup(BossProjectileType poolId, BossProjectilePool pool)
         {
             _poolId = poolId;
             _pool = pool;

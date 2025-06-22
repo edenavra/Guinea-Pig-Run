@@ -6,9 +6,10 @@ TagManager:
   tags:
   - Enemy
   - HayProjectile
-  - CarotProjectile
   - Projectile
   - Hay
+  - CarrotProjectile
+  - CarotProjectile
   layers:
   - Default
   - TransparentFX
