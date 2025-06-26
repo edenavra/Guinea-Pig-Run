@@ -1,5 +1,6 @@
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Providers;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
@@ -23,14 +24,17 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         }*/
         private void Start()
         {
-            if (EABLEnemiesProvider.Instance != null)
+            if(Manager.SpawmManager == null)
             {
-                EABLEnemiesProvider.Instance.AddEnemy(this.transform);
+                EABLDebug.LogError("SpawnManager is not initialized.");
+                return;
             }
-            else
+            if(Manager.SpawmManager.EnemyProvider == null)
             {
-                Debug.LogError("BossEnemyAIBase: BossEnemiesProvider.Instance is null!");
+                EABLDebug.LogError("EnemyProvider is not initialized in SpawnManager.");
+                return;
             }
+            Manager.SpawmManager.EnemyProvider.AddEnemy(this.transform);
             /*if (_provider != null)
             {
                 _provider.AddEnemy(this.transform);
@@ -163,7 +167,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
     
         private void OnDestroy()
         {
-            EABLEnemiesProvider.Instance.RemoveEnemy(this.transform);
+            //EABLEnemiesProvider.Instance.RemoveEnemy(this.transform);
+            Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
             /*if (_provider != null)
             {
                 _provider.RemoveEnemy(this.transform);

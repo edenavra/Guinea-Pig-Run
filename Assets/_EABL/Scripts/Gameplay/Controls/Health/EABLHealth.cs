@@ -14,7 +14,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
         public float maxHealth = 100;
         public float currentHealth = 100;
         
-        public Dictionary<float, List<ARCHealthAction>> OnHPReached = new();
+        public Dictionary<float, List<EABLHealthAction>> OnHPReached = new();
 
         public void ReduceLife(float amount)
         {
@@ -75,7 +75,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
             return currentHealth;
         }
 
-        public void AddHPAction(float amount, ARCHealthAction action)
+        public void AddHPAction(float amount, EABLHealthAction action)
         {
             if (OnHPReached.ContainsKey(amount))
             {
@@ -83,7 +83,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
             }
             else
             {
-                OnHPReached.Add(amount, new List<ARCHealthAction> { action });
+                OnHPReached.Add(amount, new List<EABLHealthAction> { action });
             }
         }
 
@@ -99,9 +99,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
         }
     }
 
-    public struct ARCHealthAction : IEquatable<ARCHealthAction>
+    public struct EABLHealthAction : IEquatable<EABLHealthAction>
     {
-        public ARCHealthAction(Action action, bool isOnce = true)
+        public EABLHealthAction(Action action, bool isOnce = true)
         {
             OnDamageAction = action;
             IsOnce = isOnce;
@@ -115,14 +115,14 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
             OnDamageAction?.Invoke();
         }
 
-        public bool Equals(ARCHealthAction other)
+        public bool Equals(EABLHealthAction other)
         {
             return Equals(OnDamageAction, other.OnDamageAction) && IsOnce == other.IsOnce;
         }
 
         public override bool Equals(object obj)
         {
-            return obj is ARCHealthAction other && Equals(other);
+            return obj is EABLHealthAction other && Equals(other);
         }
 
         public override int GetHashCode()

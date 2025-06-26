@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.PowerUps
 {
-    public class EablHay : EABLBaseMono
+    public class EABLHay : EABLBaseMono
     {
         public float hayCooldown = 0.2f; 
         private float hayTimer = 0f;

@@ -1,16 +1,23 @@
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.Health;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Player
 {
-    public class EABLPlayerHitBox : EABLBaseMono, IEABLHealthProvider
+    public class EABLPlayerHitBox : EABLHealthHandlerBase
     {
-        private EABLHealth _health;
+        private int _initialHealth = 10;
+        /*private EABLHealth _health;
         
         private void Awake()
         {
             InitializeHP();
+        }
+
+        protected override void InitializeHealth()
+        {
+            throw new System.NotImplementedException();
         }
 
         private void InitializeHP()
@@ -20,10 +27,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             {
                 //todo: Implement death logic here, e.g. show game over screen, respawn, etc.
                 //Destroy(this.transform.parent.gameObject);
-                Debug.Log("Player is dead");
+                Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
+                EABLDebug.Log("Player is dead");
             };
 
-            _health.InitializeHealth(10);
+            _health.InitializeHealth(_initialHealth);
         }
 
         /*private void OnTriggerEnter2D(Collider2D other)
@@ -34,16 +42,26 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                 TakeDamage(1);
                 Destroy(other.gameObject);
             }
-        }*/
-
-        public void TakeDamage(int i)
-        {
-            _health.ReduceLife(i);
         }
 
-        public EABLHealth GetHealthComponent()
+        public void TakeDamage(float amount)
+        {
+            _health.ReduceLife(amount);
+        }
+
+        public EABLHealth GetHealth()
         {
             return _health;
+        }*/
+        
+        protected override void InitializeHealth()
+        {
+            health.InitializeHealth(_initialHealth);
+            health.OnDeathAction += () =>
+            {
+                Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
+                EABLDebug.Log("Player is dead");
+            };
         }
     }
 }

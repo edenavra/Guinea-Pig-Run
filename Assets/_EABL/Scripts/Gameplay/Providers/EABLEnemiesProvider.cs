@@ -8,10 +8,10 @@ namespace _EABL.Scripts.Gameplay.Providers
 {
     public class EABLEnemiesProvider : EABLBaseMono
     {
-        [SerializeField] private List<Transform> _enemies;
+        private List<Transform> _enemies = new List<Transform>();
         
         //TODO: remove singeltone
-        public static EABLEnemiesProvider Instance;
+        /*public static EABLEnemiesProvider Instance;
         
         private void Awake()
         {
@@ -23,6 +23,10 @@ namespace _EABL.Scripts.Gameplay.Providers
             {
                 Destroy(gameObject);
             }
+        }*/
+        void Awake()
+        {
+            Manager.SpawmManager.EnemyProvider = this;
         }
         
         

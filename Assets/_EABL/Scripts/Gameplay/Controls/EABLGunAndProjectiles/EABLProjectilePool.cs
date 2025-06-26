@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _EABL.Scripts.Core.BaseMono;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
@@ -39,7 +40,7 @@ namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
         {
             if (!_pools.ContainsKey(poolId))
             {
-                Debug.LogWarning($"No pool found for id: {poolId}");
+                EABLDebug.LogWarning($"No pool found for id: {poolId}");
                 return null;
             }
 
@@ -57,7 +58,7 @@ namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
                 return newBullet;
             }
 
-            Debug.LogWarning($"Prefab not found for type: {poolId}");
+            EABLDebug.LogWarning($"Prefab not found for type: {poolId}");
             return null;
         }
 

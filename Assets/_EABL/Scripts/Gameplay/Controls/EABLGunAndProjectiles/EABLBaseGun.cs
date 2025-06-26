@@ -1,11 +1,13 @@
 using _EABL.Scripts.Core.BaseMono;
+using EABL.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
 {
     public abstract class EABLBaseGun : EABLBaseMono
     {
-        [SerializeField] protected EABLProjectileType eablProjectileType;
+        [SerializeField] protected EABLProjectileType ProjectileType;
         [SerializeField] protected EABLProjectilePool pool;
         [SerializeField] protected float fireRate = 1f;
         
@@ -29,14 +31,14 @@ namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
         {
             if (target == null)
             {
-                Debug.LogWarning($"{name}: Tried to fire but target is null.");
+                EABLDebug.LogWarning($"{name}: Tried to fire but target is null.");
                 return;
             }
-            var bullet = pool.GetBullet(eablProjectileType);
+            var bullet = pool.GetBullet(ProjectileType);
             if (bullet == null) return;
 
             bullet.transform.position = transform.position;
-            bullet.Setup(eablProjectileType, pool);
+            bullet.Setup(ProjectileType, pool);
             bullet.FlyTowardsEnemy(target);
             OnAfterFire();
         }
