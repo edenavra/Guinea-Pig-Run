@@ -7,6 +7,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
     public class EABLPlayer : EABLBaseMono
     {
         [SerializeField] private float speed;
+        private float _baseSpeed;
         //[SerializeField] private BossProjectilePool _projectilePool;
         //[SerializeField] private Transform _firePoint;
         //[SerializeField] private float _fireRate = 1.5f;
@@ -17,7 +18,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         private float _lastFireTime;
         //private Vector3 _lastPosition;
         //private bool _isMoving;
-        
+        private float _boostEndTime = 0f;
         private Vector3 _direction;
         //private float _timer;
         
@@ -35,9 +36,15 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             {
                 EABLDebug.LogError("Player is missing gun!");
             }
+            _baseSpeed = speed;
         }
         public void Update()
         {
+            if (_boostEndTime > 0 && Time.time > _boostEndTime)
+            {
+                speed = _baseSpeed;
+                _boostEndTime = 0f;
+            }
             CheckInput();
             //CheckShooting();
         }
@@ -53,6 +60,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 
             //_isMoving = (transform.position != _lastPosition);
             //_lastPosition = transform.position;
+        }
+        public void BoostSpeed(float factor, float duration)
+        {
+            speed = _baseSpeed * factor;
+            _boostEndTime = Time.time + duration;
         }
 
         /*private void CheckShooting()
