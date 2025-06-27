@@ -1,4 +1,5 @@
 using _EABL.Scripts.Core.BaseMono;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Player
@@ -9,7 +10,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         //[SerializeField] private BossProjectilePool _projectilePool;
         //[SerializeField] private Transform _firePoint;
         //[SerializeField] private float _fireRate = 1.5f;
-        [SerializeField] private EABLPlayerGun gun;
+        private EABLPlayerGun _gun;
         
         public bool IsStatic => _direction == Vector3.zero;
         
@@ -22,11 +23,18 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         
         private void Start()
         {
-            if (gun == null)
+            if (_gun == null)
             {
-                gun = GetComponentInChildren<EABLPlayerGun>();
+                _gun = GetComponentInChildren<EABLPlayerGun>();
             }
-            gun.Init(this);
+            if (_gun != null)
+            {
+                _gun.Init(this);
+            }
+            else
+            {
+                EABLDebug.LogError("Player is missing gun!");
+            }
         }
         public void Update()
         {

@@ -8,8 +8,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
     {
         private EABLPlayer _player;
         [SerializeField] private int hayAmmo = 10;
-        [SerializeField] private EABLEnemiesProvider _provider; //todo:maybe pass trough manager
-
 
         public void AddHay(int amount)
         {

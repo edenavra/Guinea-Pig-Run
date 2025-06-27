@@ -9,11 +9,14 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Scenes/Loading.unity
+    path: Assets/_EABL/Scenes/Loading.unity
     guid: c50ecde1c8b374c07a1bfe50ddfe49d6
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/GameLevel.unity
     guid: de89fd4a014d24a66b240ca4fe123a52
+  - enabled: 1
+    path: Assets/_EABL/Scenes/Game.unity
+    guid: 37d6cc197a1b941afb54acfdcc83f3ad
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

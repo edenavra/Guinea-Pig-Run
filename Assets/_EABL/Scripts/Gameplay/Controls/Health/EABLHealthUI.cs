@@ -26,6 +26,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
                 EABLDebug.LogError("EABLHealthUI couldn't find a health handler in parent.");
                 yield break;
             }
+
+            if (hpSlider == null)
+            {
+                hpSlider = GetComponentInChildren<Slider>();
+            }
             
             _health = healthHandler.GetHealth();
             
