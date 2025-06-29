@@ -228,5 +228,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.015260935, y: 0}
-  m_Radius: 0.56301093
+  m_Offset: {x: -0.015260935, y: 0.40040308}
+  m_Radius: 0.6141903

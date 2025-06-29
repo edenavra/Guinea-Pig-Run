@@ -1,4 +1,4 @@
-using _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles;
+using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy

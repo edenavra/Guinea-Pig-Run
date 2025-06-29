@@ -4,7 +4,7 @@ using _EABL.Scripts.Gameplay.Controls.Player;
 using _EABL.Scripts.Gameplay.Providers;
 using UnityEngine;
 
-namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
+namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     //TODO: DELETE THIS CLASS AND USE BossBaseGun INSTEAD
     public class EABLGun : EABLBaseMono

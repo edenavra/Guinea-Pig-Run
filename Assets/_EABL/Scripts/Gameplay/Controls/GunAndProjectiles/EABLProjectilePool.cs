@@ -3,7 +3,7 @@ using _EABL.Scripts.Core.BaseMono;
 using EABL.Core;
 using UnityEngine;
 
-namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
+namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     public class EABLProjectilePool: EABLBaseMono
     {

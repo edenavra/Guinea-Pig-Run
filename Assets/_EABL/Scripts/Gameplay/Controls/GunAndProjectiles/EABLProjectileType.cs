@@ -1,4 +1,4 @@
-namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
+namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     public enum EABLProjectileType
     {

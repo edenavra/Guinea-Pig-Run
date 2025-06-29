@@ -1,9 +1,8 @@
 using _EABL.Scripts.Core.BaseMono;
 using EABL.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace _EABL.Scripts.Gameplay.Controls.EABLGunAndProjectiles
+namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     public abstract class EABLBaseGun : EABLBaseMono
     {
