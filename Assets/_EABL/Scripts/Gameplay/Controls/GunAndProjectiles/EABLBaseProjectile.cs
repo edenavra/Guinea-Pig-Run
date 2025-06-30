@@ -14,6 +14,8 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         private EABLProjectilePool _pool;
         private EABLProjectileType _poolId;
         
+        public Vector2 Direction { get; private set; }
+
         public void Setup(EABLProjectileType poolId, EABLProjectilePool pool)
         {
             _poolId = poolId;
@@ -31,7 +33,9 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 
         private void Initialize()
         {
-            transform.up = _target.position - transform.position;
+            Vector2 dir = (_target.position - transform.position).normalized;
+            Direction = dir;
+            transform.up = dir;
         }
 
         private IEnumerator FlyCoroutine()

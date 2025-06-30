@@ -11,7 +11,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         [SerializeField] private Vector2 _idleTimeRangeSeconds = new Vector2(1f, 2f);
         [SerializeField] private float _walkSpeed = 2f;
         
-        private BossEnemyStates _enemyState = BossEnemyStates.Idle;
+        private EABLEnemyStates _enemyState = EABLEnemyStates.Idle;
         private Vector2 _nextLocation = Vector2.zero;
         private float _idleTime = 0f;
         private float _nextIdleLength = 1f;
@@ -49,11 +49,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void CheckState()
         {
-            if (_enemyState == BossEnemyStates.Idle)
+            if (_enemyState == EABLEnemyStates.Idle)
             {
                 CheckExitIdle();
             }
-            else if (_enemyState == BossEnemyStates.Walk)
+            else if (_enemyState == EABLEnemyStates.Walk)
             {
                 CheckArrive();
             }
@@ -70,7 +70,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void GotoIdle()
         {
-            _enemyState = BossEnemyStates.Idle;
+            _enemyState = EABLEnemyStates.Idle;
             _nextIdleLength = UnityEngine.Random.Range(_idleTimeRangeSeconds.x, _idleTimeRangeSeconds.y);
         }
 
@@ -85,7 +85,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void ExitIdle()
         {
-            _enemyState = BossEnemyStates.Walk;
+            _enemyState = EABLEnemyStates.Walk;
             _idleTime = 0f;
             CalculateNextWalk();
         }
@@ -101,15 +101,15 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         {
             switch (_enemyState)
             {
-                case BossEnemyStates.Idle:
+                case EABLEnemyStates.Idle:
                     Idle();
                     break;
-                case BossEnemyStates.Walk:
+                case EABLEnemyStates.Walk:
                     Walk();
                     break;
-                case BossEnemyStates.Attack:
+                case EABLEnemyStates.Attack:
                     break;
-                case BossEnemyStates.Dead:
+                case EABLEnemyStates.Dead:
                     break;
             }
         }
@@ -129,11 +129,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void OnDrawGizmos()
         {
-            var color = _enemyState == BossEnemyStates.Idle ? Color.green : Color.red;
+            var color = _enemyState == EABLEnemyStates.Idle ? Color.green : Color.red;
             Gizmos.color = color;
             Gizmos.DrawSphere(transform.position, 0.21f);
 
-            if (_enemyState == BossEnemyStates.Walk)
+            if (_enemyState == EABLEnemyStates.Walk)
             {
                 Gizmos.color = Color.blue;
                 Gizmos.DrawLine(transform.position, _nextLocation);
@@ -174,7 +174,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 _provider.RemoveEnemy(this.transform);
             }*/
         }
-        public enum BossEnemyStates
+        public enum EABLEnemyStates
         {
             Idle,
             Walk,

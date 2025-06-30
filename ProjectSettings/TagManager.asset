@@ -11,6 +11,8 @@ TagManager:
   - CarrotProjectile
   - CarotProjectile
   - Water
+  - Obstacle
+  - Wall
   layers:
   - Default
   - TransparentFX
