@@ -16,6 +16,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
         
         public Dictionary<float, List<EABLHealthAction>> OnHPReached = new();
 
+        
         public void ReduceLife(float amount)
         {
             currentHealth -= amount;
