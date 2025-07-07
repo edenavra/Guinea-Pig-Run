@@ -3,14 +3,15 @@ using _EABL.Scripts.Gameplay.Controls.Enemy;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using _EABL.Scripts.Gameplay.Providers;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     //TODO: DELETE THIS CLASS AND USE BossBaseGun INSTEAD
     public class EABLGun : EABLBaseMono
     {
-        [SerializeField] private float fireRate;
-        [SerializeField] private EABLProjectileType eablProjectilePoolId;
+        /*[SerializeField] private float fireRate;
+        [FormerlySerializedAs("eablProjectilleProjectilleId")] [FormerlySerializedAs("eablPoolPoolId")] [FormerlySerializedAs("eablProjectilePoolId")] [SerializeField] private EABLProjectileType eablProjectileProjectileId;
         [SerializeField] private EABLProjectilePool _pool;
         [SerializeField] private EABLEnemiesProvider _provider; //todo:maybe pass trough manager
         
@@ -31,14 +32,14 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         public void Fire()
         {
             //var projectile = Instantiate(bullet, transform.position, Quaternion.identity);
-            var projectile = _pool.GetBullet(eablProjectilePoolId);
+            var projectile = _pool.GetBullet(eablProjectileProjectileId);
             if (projectile == null)
             {
                 return;
             }
             projectile.transform.position = transform.position;
             projectile.transform.rotation = transform.rotation;
-            projectile.Setup(eablProjectilePoolId, _pool);
+            projectile.Setup(eablProjectileProjectileId, _pool);
             
             //var enemy = BossEnemiesProvider.Instance.GetNearestEnemy(transform.position);
             var enemy = _provider.GetNearestEnemy(transform.position);
@@ -51,7 +52,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
                 }
                 else
                 {
-                    _pool.ReturnBullet(eablProjectilePoolId, projectile);
+                    _pool.ReturnBullet(eablProjectileProjectileId, projectile);
                     //Destroy(projectile.gameObject);
                     return;
                 }
@@ -63,7 +64,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         public void Init(EABLPlayer player)
         {
             _player = player;
-        }
+        }*/
     }
         
 }

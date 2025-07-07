@@ -177,8 +177,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f5afddc9664a24b8ecdcfb15982dd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _healthProvider:
-    _underlyingValue: {fileID: 0}
   hpSlider: {fileID: 1731801148697235427}
 --- !u!1 &2297701587016654926
 GameObject:
@@ -576,8 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7604b8e6b208424aaefd6ff1f187e6c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossProjectileType: 1
-  pool: {fileID: 0}
+  projectileType: 1
   fireRate: 2
   playerTarget: {fileID: 0}
 --- !u!114 &1618546117536520190

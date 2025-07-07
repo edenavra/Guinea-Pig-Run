@@ -1,5 +1,7 @@
+using System;
 using _EABL.Scripts.Core.BaseMono;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
@@ -8,6 +10,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         [SerializeField] private float speed = 2f;
         private Vector3 _initialPosition;
         private Vector3 _targetPosition;
+
+        private void Awake()
+        {
+            Manager.SpawmManager.EnemyProvider.AddEnemy(transform);
+        }
 
         private void Start()
         {
@@ -43,5 +50,14 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Destroy(gameObject);
             }*/
         }
+        
+        private void OnDestroy()
+        {
+            if (Manager?.SpawmManager?.EnemyProvider != null)
+            {
+                Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+            }
+        }
+
     }
 }

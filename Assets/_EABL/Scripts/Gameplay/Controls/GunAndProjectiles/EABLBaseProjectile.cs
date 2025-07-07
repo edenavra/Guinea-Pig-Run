@@ -11,15 +11,17 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         
         private Transform _target;
         private Coroutine _flyRoutine;
-        private EABLProjectilePool _pool;
-        private EABLProjectileType _poolId;
+        //private EABLProjectilePool _pool;
+        public EABLProjectileType _projectileType;
+        private string _poolKey;
         
         public Vector2 Direction { get; private set; }
 
-        public void Setup(EABLProjectileType poolId, EABLProjectilePool pool)
+        public void Setup(EABLProjectileType projectileType)
         {
-            _poolId = poolId;
-            _pool = pool;
+            _projectileType = projectileType;
+            _poolKey = projectileType+"Projectile";
+            //_pool = pool;
         }
 
         public void FlyTowardsEnemy(Transform target)
@@ -55,9 +57,12 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         protected void ReturnToPool()
         {
             if (_flyRoutine != null) StopCoroutine(_flyRoutine);
-            _pool.ReturnBullet(_poolId, this);
+            Manager.SpawmManager.GenericPool.Return(_poolKey, this);
+            //_pool.ReturnBullet(_projectilleType, this);
         }
 
         protected abstract void OnTriggerEnter2D(Collider2D collision);
     }
+    
+    
 }

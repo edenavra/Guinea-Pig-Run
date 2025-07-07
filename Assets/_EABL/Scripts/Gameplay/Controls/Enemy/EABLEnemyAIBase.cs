@@ -1,3 +1,4 @@
+using System;
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Providers;
 using EABL.Core;
@@ -22,6 +23,12 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             _provider = provider;
             _provider.AddEnemy(this.transform);
         }*/
+
+        private void Awake()
+        {
+            Manager.SpawmManager.EnemyProvider.AddEnemy(this.transform);
+        }
+
         private void Start()
         {
             if(Manager.SpawmManager == null)
@@ -168,7 +175,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private void OnDestroy()
         {
             //EABLEnemiesProvider.Instance.RemoveEnemy(this.transform);
-            Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+            //Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+            if (Manager?.SpawmManager?.EnemyProvider != null)
+            {
+                Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+            }
             /*if (_provider != null)
             {
                 _provider.RemoveEnemy(this.transform);

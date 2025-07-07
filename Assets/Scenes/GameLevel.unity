@@ -176,57 +176,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a49c7408d018d4206b090e486c682083, type: 3}
---- !u!1 &383250485
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 383250487}
-  - component: {fileID: 383250486}
-  m_Layer: 0
-  m_Name: ProjectilePool
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &383250486
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 383250485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5676d2de44964f779e11d72917925ef4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 7582365562416421307, guid: 9cf5b378182ff4ef89ac6152c942610f, type: 3}
-  poolSize: 10
---- !u!4 &383250487
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 383250485}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.855039, y: -1.0955534, z: 0.026879357}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &456669423 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6657822164048196082, guid: a49c7408d018d4206b090e486c682083, type: 3}
-  m_PrefabInstance: {fileID: 1532289128}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,16 +326,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c74557598e65472a88c61154c2aae7f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &640714384 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6657822164048196082, guid: a49c7408d018d4206b090e486c682083, type: 3}
-  m_PrefabInstance: {fileID: 63138219}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &761109893 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6657822164048196082, guid: a49c7408d018d4206b090e486c682083, type: 3}
-  m_PrefabInstance: {fileID: 4574024701149093706}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &804567815
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,17 +451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bullet: {fileID: 7582365562416421307, guid: 9cf5b378182ff4ef89ac6152c942610f, type: 3}
   fireRate: 1.5
-  _projectilePool: {fileID: 383250486}
---- !u!4 &918420164 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6657822164048196082, guid: a49c7408d018d4206b090e486c682083, type: 3}
-  m_PrefabInstance: {fileID: 1108205023}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &938995060 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6657822164048196082, guid: a49c7408d018d4206b090e486c682083, type: 3}
-  m_PrefabInstance: {fileID: 1607229240}
-  m_PrefabAsset: {fileID: 0}
+  _projectilePool: {fileID: 0}
 --- !u!1001 &1108205023
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -710,12 +639,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5f53e857a3b4f75af78ab96e18caafb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemies:
-  - {fileID: 761109893}
-  - {fileID: 918420164}
-  - {fileID: 938995060}
-  - {fileID: 456669423}
-  - {fileID: 640714384}
 --- !u!4 &1511746054
 Transform:
   m_ObjectHideFlags: 0
@@ -947,9 +870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81df93596a044fe584bd2c65ee0924de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 5
-  _fireRate: 1.5
-  _gun: {fileID: 885547244}
+  speed: 0
 --- !u!58 &2019816094
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1056,5 +977,4 @@ SceneRoots:
   - {fileID: 1607229240}
   - {fileID: 1532289128}
   - {fileID: 63138219}
-  - {fileID: 383250487}
   - {fileID: 1511746054}

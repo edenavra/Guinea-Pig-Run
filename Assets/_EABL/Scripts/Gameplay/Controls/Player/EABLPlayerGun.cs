@@ -1,5 +1,6 @@
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Providers;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Player
@@ -28,6 +29,10 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             if (enemy != null)
             {
                 return enemy;
+            }
+            else
+            {
+                EABLDebug.LogWarning($"{name}: No enemy found to shoot at.");
             }
 
             return null;
