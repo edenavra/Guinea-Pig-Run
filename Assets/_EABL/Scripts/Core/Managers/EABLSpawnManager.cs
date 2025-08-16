@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace EABL.Core
 {
-    public class EABLSpawmManager
+    public class EABLSpawnManager
     {
         public EABLEnemiesProvider EnemyProvider { get; set; }
         public EABLGenericPoolManager GenericPool { get; private set; }

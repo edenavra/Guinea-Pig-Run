@@ -11,7 +11,7 @@ namespace _EABL.Scripts.Core.Managers
 
         public EABLEventManager EventManager;
 
-        public EABLSpawmManager SpawmManager;//spawn data
+        public EABLSpawnManager SpawnManager;//spawn data
         
         public EABLGameStateManager GameStateManager; // game state manager
 
@@ -28,8 +28,8 @@ namespace _EABL.Scripts.Core.Managers
             temp.AddComponent<EABLMonoManagerObject>();
 
             EventManager = new();
-            SpawmManager = new();
-            SpawmManager.Init();
+            SpawnManager = new();
+            SpawnManager.Init();
             GameStateManager = new();
             
             

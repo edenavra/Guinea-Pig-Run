@@ -26,7 +26,7 @@ namespace _EABL.Scripts.Gameplay.Providers
         }*/
         void Awake()
         {
-            Manager.SpawmManager.EnemyProvider = this;
+            Manager.SpawnManager.EnemyProvider = this;
         }
         
         

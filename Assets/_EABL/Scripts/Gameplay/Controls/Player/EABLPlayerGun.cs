@@ -24,7 +24,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         }
         protected override Transform GetTarget()
         {
-            var enemy = Manager.SpawmManager.EnemyProvider.GetNearestEnemy(transform.position);
+            var enemy = Manager.SpawnManager.EnemyProvider.GetNearestEnemy(transform.position);
             //var enemy = _provider.GetNearestEnemy(transform.position);
             if (enemy != null)
             {

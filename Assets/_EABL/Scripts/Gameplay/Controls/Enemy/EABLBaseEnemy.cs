@@ -13,7 +13,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void Awake()
         {
-            Manager.SpawmManager.EnemyProvider.AddEnemy(transform);
+            Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
         }
 
         private void Start()
@@ -53,9 +53,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         
         private void OnDestroy()
         {
-            if (Manager?.SpawmManager?.EnemyProvider != null)
+            if (Manager?.SpawnManager?.EnemyProvider != null)
             {
-                Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+                Manager.SpawnManager.EnemyProvider.RemoveEnemy(this.transform);
             }
         }
 

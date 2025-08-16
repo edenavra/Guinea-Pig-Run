@@ -57,7 +57,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         protected void ReturnToPool()
         {
             if (_flyRoutine != null) StopCoroutine(_flyRoutine);
-            Manager.SpawmManager.GenericPool.Return(_poolKey, this);
+            Manager.SpawnManager.GenericPool.Return(_poolKey, this);
             //_pool.ReturnBullet(_projectilleType, this);
         }
 

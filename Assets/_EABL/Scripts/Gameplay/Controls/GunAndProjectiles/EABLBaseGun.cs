@@ -35,7 +35,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
                 return;
             }
             //var bullet = pool.GetBullet(projectileType);
-            var bullet = Manager.SpawmManager.GenericPool.Get<EABLBaseProjectile>(projectileType + "Projectile");
+            var bullet = Manager.SpawnManager.GenericPool.Get<EABLBaseProjectile>(projectileType + "Projectile");
             if (bullet == null) return;
 
             bullet.transform.position = transform.position;

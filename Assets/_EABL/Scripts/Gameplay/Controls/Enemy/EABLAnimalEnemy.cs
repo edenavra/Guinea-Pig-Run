@@ -38,7 +38,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
             _state = AnimalState.Aggressive;
             _moveDirection = GetRandomDirection();
-            Manager.SpawmManager.EnemyProvider.AddEnemy(transform);
+            Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
             //GetComponent<Animator>()?.SetTrigger("Angry");
         }
 
@@ -121,9 +121,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void OnDestroy()
         {
-            if (_state == AnimalState.Aggressive && Manager.SpawmManager.EnemyProvider != null)
+            if (_state == AnimalState.Aggressive && Manager.SpawnManager.EnemyProvider != null)
             {
-                Manager.SpawmManager.EnemyProvider.RemoveEnemy(transform);
+                Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
             }
         }
     }

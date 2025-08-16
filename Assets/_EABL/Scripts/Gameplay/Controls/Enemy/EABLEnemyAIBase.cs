@@ -26,22 +26,22 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void Awake()
         {
-            Manager.SpawmManager.EnemyProvider.AddEnemy(this.transform);
+            Manager.SpawnManager.EnemyProvider.AddEnemy(this.transform);
         }
 
         private void Start()
         {
-            if(Manager.SpawmManager == null)
+            if(Manager.SpawnManager == null)
             {
                 EABLDebug.LogError("SpawnManager is not initialized.");
                 return;
             }
-            if(Manager.SpawmManager.EnemyProvider == null)
+            if(Manager.SpawnManager.EnemyProvider == null)
             {
                 EABLDebug.LogError("EnemyProvider is not initialized in SpawnManager.");
                 return;
             }
-            Manager.SpawmManager.EnemyProvider.AddEnemy(this.transform);
+            Manager.SpawnManager.EnemyProvider.AddEnemy(this.transform);
             /*if (_provider != null)
             {
                 _provider.AddEnemy(this.transform);
@@ -176,9 +176,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         {
             //EABLEnemiesProvider.Instance.RemoveEnemy(this.transform);
             //Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
-            if (Manager?.SpawmManager?.EnemyProvider != null)
+            if (Manager?.SpawnManager?.EnemyProvider != null)
             {
-                Manager.SpawmManager.EnemyProvider.RemoveEnemy(this.transform);
+                Manager.SpawnManager.EnemyProvider.RemoveEnemy(this.transform);
             }
             /*if (_provider != null)
             {
