@@ -10,11 +10,30 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
     {
         public enum AnimalState { Idle, Aggressive }
 
+        [Header("Movement")]
         [SerializeField] private float moveSpeed = 3f;
         [SerializeField] private float damageToPlayer = 3f;
+        [SerializeField] private bool rotateTransformToDirection = false;
+
+        [Header("Animation Params (Animator)")]
+        [SerializeField] private string speedParam = "Speed";
+        [SerializeField] private string frontParam = "Front";
+        [SerializeField] private float speedEpsilon = 0.01f;
 
         private AnimalState _state = AnimalState.Idle;
         private Vector2 _moveDirection = Vector2.right;
+        private Vector2 _lastNonZeroMoveDir = Vector2.down; 
+
+        // Animation
+        private Animator _anim;
+        private SpriteRenderer _sr;
+
+        private void Awake()
+        {
+            _anim = GetComponent<Animator>();
+            _sr = GetComponentInChildren<SpriteRenderer>(); 
+            if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+        }
 
         private void Update()
         {
@@ -29,6 +48,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             {
                 Move();
             }
+
+            UpdateVisuals(); 
         }
 
         public void Activate()
@@ -38,6 +59,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
             _state = AnimalState.Aggressive;
             _moveDirection = GetRandomDirection();
+            _lastNonZeroMoveDir = _moveDirection;
             Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
             //GetComponent<Animator>()?.SetTrigger("Angry");
         }
@@ -45,7 +67,36 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private void Move()
         {
             transform.position += (Vector3)_moveDirection * moveSpeed * Time.deltaTime;
-            transform.up = _moveDirection;
+
+            if (rotateTransformToDirection && _moveDirection.sqrMagnitude > speedEpsilon)
+            {
+                transform.up = _moveDirection; 
+            }
+        }
+
+        private void UpdateVisuals()
+        {
+            float currentSpeed = (_state == AnimalState.Aggressive) ? _moveDirection.magnitude * moveSpeed : 0f;
+            if (_anim != null)
+            {
+                _anim.SetFloat(speedParam, currentSpeed);
+            }
+
+            Vector2 dir = _moveDirection.sqrMagnitude > speedEpsilon ? _moveDirection : _lastNonZeroMoveDir;
+            if (_moveDirection.sqrMagnitude > speedEpsilon)
+                _lastNonZeroMoveDir = _moveDirection;
+
+            bool isFront = dir.y < 0f;
+            if (_anim != null)
+            {
+                _anim.SetBool(frontParam, isFront);
+            }
+
+            if (_sr != null)
+            {
+                if (Mathf.Abs(dir.x) > 0.001f)
+                    _sr.flipX = dir.x < 0f;
+            }
         }
 
         private Vector2 GetRandomDirection()
@@ -66,9 +117,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             {
                 HandlePlayerCollision(other);
             }
-            else if (other.CompareTag("Obstacle") || other.CompareTag("Wall"))
+            else 
+            //if (other.CompareTag("Obstacle") || other.CompareTag("Wall"))
             {
                 ChangeDirectionOnWallHit();
+                UpdateVisuals(); 
             }
         }
 
@@ -103,6 +156,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             if (other.CompareTag("HayProjectile"))
             {
                 HandleProjectileHit(other);
+                UpdateVisuals();
             }
         }
 
@@ -114,9 +168,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Vector2 bulletDir = proj.Direction.normalized;
                 _moveDirection = Vector2.Perpendicular(bulletDir).normalized;
             }
-
-            //Destroy(other);
-            //TODO: Return to pool instead of destroying
+            proj.ReturnToPool();
         }
 
         private void OnDestroy()

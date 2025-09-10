@@ -54,7 +54,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
             transform.position += transform.up * speed * Time.deltaTime;
         }
 
-        protected void ReturnToPool()
+        protected internal void ReturnToPool()
         {
             if (_flyRoutine != null) StopCoroutine(_flyRoutine);
             Manager.SpawnManager.GenericPool.Return(_poolKey, this);

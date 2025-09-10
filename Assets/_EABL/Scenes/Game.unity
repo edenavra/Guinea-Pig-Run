@@ -2060,6 +2060,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5257957902299229058, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 204.458
+      objectReference: {fileID: 0}
+    - target: {fileID: 5257957902299229058, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 117.596
+      objectReference: {fileID: 0}
+    - target: {fileID: 5257957902299229058, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5257957902299229058, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.638
+      objectReference: {fileID: 0}
     - target: {fileID: 6947427876276329802, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2080,18 +2096,6 @@ PrefabInstance:
     - target: {fileID: 980187142706096650, guid: a45c871f00b5643e6beaf5b5e3beb2c8, type: 3}
       propertyPath: m_Name
       value: AnimalEnemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 4226618243782994980, guid: a45c871f00b5643e6beaf5b5e3beb2c8, type: 3}
-      propertyPath: m_BodyType
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4226618243782994980, guid: a45c871f00b5643e6beaf5b5e3beb2c8, type: 3}
-      propertyPath: m_GravityScale
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4226618243782994980, guid: a45c871f00b5643e6beaf5b5e3beb2c8, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5714990787427538294, guid: a45c871f00b5643e6beaf5b5e3beb2c8, type: 3}
       propertyPath: m_LocalPosition.x
