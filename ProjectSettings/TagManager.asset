@@ -13,6 +13,7 @@ TagManager:
   - Water
   - Obstacle
   - Wall
+  - HitVisual
   layers:
   - Default
   - TransparentFX
