@@ -47,5 +47,6 @@ namespace EABL.Core
         None,
         OnDamageAction,
         OnPlayerDeath,
+        OnBossDeath,
     }
 }

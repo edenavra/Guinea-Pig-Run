@@ -6,8 +6,11 @@ using _EABL.Scripts.Core.Managers;
 using _EABL.Scripts.Gameplay.Controls.Enemy;
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Controls.Health;
+using _EABL.Scripts.Gameplay.Controls.Player;
+using EABL.Core;
 using UnityEngine;
 using Pathfinding;
+using Unity.VisualScripting;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
@@ -112,6 +115,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         {
             Debug.Log("Boss defeated!");
             _animator?.SetTrigger(Hit);
+            _animator?.SetBool(IsHitLocked, true);
+            Manager.EventManager.InvokeEvent(EABLEventName.OnBossDeath, this);
+
             // TODO: crying / end game
         }
 
@@ -264,5 +270,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         }
 
         public bool CanShoot() => _canShoot;
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.CompareTag("Player") && other.TryGetComponent<EABLPlayerHitBox>(out var player))
+            {
+                player.TakeDamage(player.GetHealth().GetHP());
+            }
+        }
     }
 }
