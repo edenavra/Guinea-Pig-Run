@@ -1492,7 +1492,7 @@ AnimationClip:
   - time: 1
     functionName: OnHitAnimationEnd
     data: 
-    objectReferenceParameter: {fileID: 0}
+    objectReferenceParameter: {fileID: 6947427876276329802, guid: 8158214396d534e6580e7c85aef42d16, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

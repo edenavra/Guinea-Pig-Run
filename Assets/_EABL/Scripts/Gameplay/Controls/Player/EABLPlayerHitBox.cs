@@ -9,6 +9,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 {
     public class EABLPlayerHitBox : EABLHealthHandlerBase
     {
+        private static readonly int IsHitLocked = Animator.StringToHash("IsHitLocked");
+
         [Header("Settings")]
         private int _initialHealth = 10;
         
@@ -16,7 +18,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         [SerializeField] private Animator animator;
         [SerializeField] private string hitTrigger = "Hit";
         [SerializeField] private string facingParam = "Facing";
-        //private EABLPlayerAnimDriver _anim;
         
         [Header("Filter (optional)")]
         [SerializeField] private LayerMask allowedSourceLayers;
@@ -29,8 +30,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         protected override void Awake()
         {
             base.Awake();
-
-            // חיפוש Animator – קודם כל בהורה, ואם לא מצאנו אז גם באובייקט עצמו
             if (!animator)
             {
                 animator = GetComponentInParent<Animator>();
@@ -45,7 +44,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             }
             
             _player = GetComponentInParent<EABLPlayer>();
-            // אתחול Hashים לפי השמות שניתנים ב־SerializeField
             _hitHash = Animator.StringToHash(hitTrigger);
             _facingHash = Animator.StringToHash(facingParam);
         }
@@ -125,17 +123,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             
             if (_player != null)
             {
-                _player.LockMovementForHit(true);
+                //_player.LockMovementForHit(true);
             }
-
-            int hitLayerIndex = animator.GetLayerIndex("HitLayer");
-
-            if (hitLayerIndex != -1)
-            {
-                animator.SetLayerWeight(hitLayerIndex, 1f);
-            }
-
-            // חיזוק העדכון של הפנים כדי למנוע תקיעה
+            
+            animator.SetBool("IsHitLocked", true);
+            
             if (_facingHash != -1 && HasParameter(animator, _facingHash))
             {
                 int currentFacing = animator.GetInteger(_facingHash);
@@ -144,81 +136,18 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             }
 
             animator.SetTrigger(_hitHash);
-    
-            // *הוסרה הקריאה ל־Coroutine כי עכשיו נשתמש ב־Animation Event*
-            // StartCoroutine(DisableHitLayerAfterAnimation(...));
-            StartCoroutine(DisableHitLayerAfterAnimation(animator.GetCurrentAnimatorClipInfo(1)[0].clip.length));
         }
 
-// ← זו הפונקציה שתיקרא מסוף האנימציה (Event)           
         public void OnHitAnimationEnd()
         {
             if (!animator) return;
-
-            int hitLayerIndex = animator.GetLayerIndex("HitLayer");
-            if (hitLayerIndex != -1)
-            {
-                animator.SetLayerWeight(hitLayerIndex, 0f);
-                EABLDebug.Log("Hit animation ended, HitLayer disabled.");
-            }
+            animator.SetBool(IsHitLocked, false);
             if (_player != null)
             {
                _player.ForceShowCurrentModel();
-            }
-            if (_player != null)
-            {
-                _player.LockMovementForHit(false);
+               //_player.LockMovementForHit(false);
             }
         }
-
-
-
-        private IEnumerator DisableHitLayerAfterAnimation(float delay)
-        {
-            yield return new WaitForSeconds(delay);
-            int hitLayerIndex = animator.GetLayerIndex("HitLayer");
-            if (hitLayerIndex != -1)
-            {
-                animator.SetLayerWeight(hitLayerIndex, 0f);
-            }
-        }
-
-
-
-        // אופציונלי: אם יש נקודת קוד שמוסרת גם מקור, אפשר לקרוא לפונקציה הזו במקום/בנוסף:
-        public void OnDamagedBy(GameObject source, float amount)
-        {
-            if (amount <= 0f) return;
-            if (!IsSourceAllowed(source)) return;
-            TryTriggerHit();
-        }
-
-        private bool IsSourceAllowed(GameObject source)
-        {
-            if (!source) return true;
-
-            // Layer filtering
-            if (allowedSourceLayers.value != 0)
-            {
-                if ((allowedSourceLayers.value & (1 << source.layer)) == 0)
-                    return false;
-            }
-
-            // Tag filtering
-            if (allowedSourceTags != null && allowedSourceTags.Length > 0)
-            {
-                foreach (var tag in allowedSourceTags)
-                {
-                    if (!string.IsNullOrEmpty(tag) && source.CompareTag(tag))
-                        return true;
-                }
-                return false;
-            }
-
-            return true;
-        }
-
-        // פונקציה לבדיקה אם פרמטר קיים באנימטור
         private bool HasParameter(Animator anim, int hash)
         {
             foreach (var param in anim.parameters)

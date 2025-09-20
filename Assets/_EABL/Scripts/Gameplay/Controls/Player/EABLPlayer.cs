@@ -14,31 +14,19 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         [SerializeField] private GameObject frontModel;
         [SerializeField] private GameObject backModel;
         [SerializeField] private GameObject sideModel;
-        [SerializeField] private string speedParam = "Speed";  // float
+        [SerializeField] private string speedParam = "Speed"; 
         [SerializeField] private string facingParam = "Facing"; // int: 0=front, 1=back, 2=side
 
         private int _speedHash, _facingHash;
         private int currentFacing = 0;
-        private Vector3 _directionLast = Vector3.down;
-
-        //[SerializeField] private BossProjectilePool _projectilePool;
-        //[SerializeField] private Transform _firePoint;
-        //[SerializeField] private float _fireRate = 1.5f;
+        private float _lastFireTime;
+        private float _boostEndTime = 0f;
+        private Vector3 _direction;
         private EABLPlayerGun _gun;
-        //private EABLPlayerAnimDriver _animDriver;
-
         public Vector2 Direction2D => new Vector2(_direction.x, _direction.y);
         public float CurrentSpeed => speed;
         public float BaseSpeed => _baseSpeed;
         public bool IsStatic => _direction == Vector3.zero;
-
-        private float _lastFireTime;
-        //private Vector3 _lastPosition;
-        //private bool _isMoving;
-        private float _boostEndTime = 0f;
-        private Vector3 _direction;
-        //private float _timer;
-        
         public bool IsHitLocked { get; private set; } = false;
         private void Start()
         {
@@ -56,9 +44,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             if (_gun == null)
             {
                 _gun = GetComponentInChildren<EABLPlayerGun>();
-            }
-            if (_gun != null)
-            {
                 _gun.Init(this);
             }
             else
@@ -78,8 +63,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             }
 
             CheckInput();
-            HandleAnimation();  // ← הוספנו את זה
-            //CheckShooting();
+            HandleAnimation();  
         }
 
         private void CheckInput()
@@ -91,45 +75,37 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 
             _direction = new Vector3(horizontal, vertical, 0).normalized;
             transform.position += _direction * (Time.deltaTime * speed);
-
-            // _animDriver?.UpdateMovementAnim(_direction, speed, _baseSpeed);
-            //_isMoving = (transform.position != _lastPosition);
-            //_lastPosition = transform.position;
         }
 
         private void HandleAnimation()
         {
             if (animator == null) return;
 
-            // עדכון מהירות
-            float spd = _direction.sqrMagnitude > 0.01f ? 1f : 0f;
+            float spd = _direction.sqrMagnitude * (speed / _baseSpeed);
             animator.SetFloat(_speedHash, spd);
-
-            // עדכון כיוון – רק אם יש תנועה
-            if (_direction.sqrMagnitude > 0.01f)
+            
+            if (_direction.sqrMagnitude < 0.001f)
+                return;
+            
+            int newFacing;
+            if (Mathf.Abs(_direction.x) > Mathf.Abs(_direction.y))
             {
-                int facing;
+                newFacing = 2;
+                FlipSideModel(_direction.x);
+            }
+            else
+            {
+                newFacing = _direction.y > 0 ? 1 : 0;
+            }
 
-                if (Mathf.Abs(_direction.x) > Mathf.Abs(_direction.y))
-                {
-                    // צדדים
-                    facing = 2;
-                    FlipSideModel(_direction.x);
-                }
-                else
-                {
-                    // קדימה/אחורה
-                    facing = _direction.y > 0 ? 1 : 0;
-                }
-
-                SetFacing(facing);
+            if (newFacing != currentFacing)
+            {
+                SetFacing(newFacing);
             }
         }
 
         private void SetFacing(int facing)
         {
-            if (facing == currentFacing) return;
-
             animator.SetInteger(_facingHash, facing);
             ShowOnlyModel(facing);
             currentFacing = facing;
@@ -142,58 +118,18 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             ls.x = Mathf.Abs(ls.x) * (dirX > 0 ? 1 : -1);
             sideModel.transform.localScale = ls;
         }
-
-        /*private void ShowOnlyModel(int facing)
+        
+        private void ShowOnlyModel(int facing)
         {
             frontModel?.SetActive(facing == 0);
             backModel?.SetActive(facing == 1);
             sideModel?.SetActive(facing == 2);
-        }*/
-        private void ShowOnlyModel(int facing)
-        {
-            bool anyShown = false;
-
-            if (frontModel)
-            {
-                bool active = (facing == 0);
-                frontModel.SetActive(active);
-                anyShown |= active;
-            }
-
-            if (backModel)
-            {
-                bool active = (facing == 1);
-                backModel.SetActive(active);
-                anyShown |= active;
-            }
-
-            if (sideModel)
-            {
-                bool active = (facing == 2);
-                sideModel.SetActive(active);
-                anyShown |= active;
-            }
-
-            // אם אף מודל לא דולק – נציג את frontModel כברירת מחדל
-            if (!anyShown && frontModel)
-            {
-                frontModel.SetActive(true);
-                EABLDebug.LogWarning("No model was shown — fallback to frontModel.");
-            }
         }
-
-
         public void BoostSpeed(float factor, float duration)
         {
             speed = _baseSpeed * factor;
             _boostEndTime = Time.time + duration;
         }
-        
-        public void LockMovementForHit(bool locked)
-        {
-            IsHitLocked = locked;
-        }
-        
         public void ForceShowCurrentModel()
         {
             ShowOnlyModel(currentFacing);
