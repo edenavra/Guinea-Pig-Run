@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    public abstract class EABLBaseBossPhase : EABLBaseMono
+    public abstract class EABLBaseBossPhase
     {
         private float timer = 0f;
         private readonly float interval;

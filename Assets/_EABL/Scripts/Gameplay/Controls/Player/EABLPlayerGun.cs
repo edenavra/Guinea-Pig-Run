@@ -37,7 +37,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 
             return null;
         }
-        
+
         public void Init(EABLPlayer player)
         {
             _player = player;

@@ -2,6 +2,7 @@ using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using _EABL.Scripts.Gameplay.Providers;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
@@ -12,7 +13,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         [Header("Movement")]
         [SerializeField] private float moveSpeed = 3f;
-        [SerializeField] private float damageToPlayer = 3f;
+        [SerializeField] private float damageToPlayer = 10f;
         [SerializeField] private bool rotateTransformToDirection = false;
 
         [Header("Animation Params (Animator)")]
@@ -33,6 +34,23 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             _anim = GetComponent<Animator>();
             _sr = GetComponentInChildren<SpriteRenderer>(); 
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+        }
+        
+        private void OnEnable()
+        {
+            // Reset state when enabled
+            _state = AnimalState.Idle;
+            _moveDirection = Vector2.right;
+            _lastNonZeroMoveDir = Vector2.down;
+            UpdateVisuals();
+            Activate();
+        }
+        private void OnDisable()
+        {
+            if (_state == AnimalState.Aggressive && Manager.SpawnManager.EnemyProvider != null)
+            {
+                Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
+            }
         }
 
         private void Update()
@@ -168,7 +186,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Vector2 bulletDir = proj.Direction.normalized;
                 _moveDirection = Vector2.Perpendicular(bulletDir).normalized;
             }
-            proj.ReturnToPool();
+            //proj.ReturnToPool();
         }
 
         private void OnDestroy()

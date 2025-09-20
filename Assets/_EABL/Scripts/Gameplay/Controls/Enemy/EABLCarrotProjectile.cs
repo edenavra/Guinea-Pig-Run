@@ -13,7 +13,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             {
                 if(collision.TryGetComponent(out EABLPlayerHitBox player))
                 {
-                    player.TakeDamage(1);
+                    player.TakeDamage(5);
                     ReturnToPool();
                 }
             }

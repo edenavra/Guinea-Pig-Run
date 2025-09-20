@@ -9,26 +9,10 @@ namespace _EABL.Scripts.Gameplay.Providers
     public class EABLEnemiesProvider : EABLBaseMono
     {
         private List<Transform> _enemies = new List<Transform>();
-        
-        //TODO: remove singeltone
-        /*public static EABLEnemiesProvider Instance;
-        
-        private void Awake()
-        {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
-        }*/
         void Awake()
         {
             Manager.SpawnManager.EnemyProvider = this;
         }
-        
         
         public Transform GetRandomEnemy()
         {

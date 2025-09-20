@@ -12,7 +12,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         private static readonly int IsHitLocked = Animator.StringToHash("IsHitLocked");
 
         [Header("Settings")]
-        private int _initialHealth = 10;
+        private int _initialHealth = 100;
         
         [Header("Animator")]
         [SerializeField] private Animator animator;

@@ -6,8 +6,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
     public class EABLEnemyHitBox : EABLHealthHandlerBase
     {
+        private const string PoolKey = "AnimalEnemy";
         private EABLHealth _health;
-        private int _initialHealth = 5;
+        private int _initialHealth = 2;
 
         /*private void Awake()
         {
@@ -24,11 +25,14 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         protected override void InitializeHealth()
         {
             health.InitializeHealth(_initialHealth);
-            health.OnDeathAction += () =>
-            {
-                Destroy(gameObject);
-                EABLDebug.Log("Enemy died");
-            };
+            health.OnDeathAction += HandleDeath;
+        }
+        
+        private void HandleDeath()
+        {
+            // חזרה לבריכה במקום הריסה
+            Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
+            Manager.SpawnManager.GenericPool.Return(PoolKey, this);
         }
 
         /*public void TakeDamage(float damage)

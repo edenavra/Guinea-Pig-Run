@@ -5,8 +5,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
     public class EABLBossPhaseOne : EABLBaseBossPhase, IEABLBossPhase
     {
-        public EABLBossPhaseOne(Action shootCarrot) : base(1f)
+        public EABLBossPhaseOne(Action stopMoving, Action shootCarrot) : base(1f)
         {
+            actions.Add(stopMoving);
             actions.Add(shootCarrot);
         }
 

@@ -15,7 +15,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
 
         protected abstract void InitializeHealth();
 
-        public void TakeDamage(float amount)
+        public virtual void TakeDamage(float amount)
         {
             health.ReduceLife(amount);
         }
