@@ -21,7 +21,7 @@ namespace _EABL.Scripts.Core.Managers
             if (CurrentState != EABLGameState.Playing) return;
 
             CurrentState = EABLGameState.GameOver;
-            //ShowGameOverUI();
+            Manager.EventManager.InvokeEvent(EABLEventName.OnGameOver, null);
         }
 
         private void OnBossDied(object obj)
@@ -29,19 +29,7 @@ namespace _EABL.Scripts.Core.Managers
             if (CurrentState != EABLGameState.Playing) return;
 
             CurrentState = EABLGameState.Victory;
-            //ShowVictoryUI();
-        }
-
-        private void ShowGameOverUI()
-        {
-            var gameOverCanvas = GameObject.Find("GameOverCanvas");
-            if (gameOverCanvas != null) gameOverCanvas.SetActive(true);
-        }
-
-        private void ShowVictoryUI()
-        {
-            var victoryCanvas = GameObject.Find("VictoryCanvas");
-            if (victoryCanvas != null) victoryCanvas.SetActive(true);
+            Manager.EventManager.InvokeEvent(EABLEventName.OnVictory, null);
         }
 
         public void RestartGame()
@@ -52,14 +40,6 @@ namespace _EABL.Scripts.Core.Managers
 
             SceneManager.LoadScene("Loading");
         }
-
-        /*public void ExitToMainMenu()
-        {
-            Manager.SpawnManager.Reset();
-            CurrentState = EABLGameState.Loading;
-
-            SceneManager.LoadScene(0); 
-        }*/
     }
 
     public enum EABLGameState

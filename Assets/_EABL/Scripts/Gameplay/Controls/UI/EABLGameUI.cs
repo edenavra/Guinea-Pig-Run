@@ -11,14 +11,14 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
 
         private void OnEnable()
         {
-            Manager.EventManager.AddListener(EABLEventName.OnPlayerDeath, OnPlayerDeath);
-            Manager.EventManager.AddListener(EABLEventName.OnBossDeath, OnBossDeath);
+            Manager.EventManager.AddListener(EABLEventName.OnGameOver, OnPlayerDeath);
+            Manager.EventManager.AddListener(EABLEventName.OnVictory, OnBossDeath);
             Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
         }
         private void OnDisable()
         {
-            Manager.EventManager.RemoveListener(EABLEventName.OnPlayerDeath, OnPlayerDeath);
-            Manager.EventManager.RemoveListener(EABLEventName.OnBossDeath, OnBossDeath);
+            Manager.EventManager.RemoveListener(EABLEventName.OnGameOver, OnPlayerDeath);
+            Manager.EventManager.RemoveListener(EABLEventName.OnVictory, OnBossDeath);
             Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, OnGameReset);
         }
 
