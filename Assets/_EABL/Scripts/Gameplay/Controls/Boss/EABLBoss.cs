@@ -18,10 +18,10 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         private static readonly int Hit = Animator.StringToHash("Hit");
         private static readonly int IsHitLocked = Animator.StringToHash("IsHitLocked");
 
-        [SerializeField] private Transform playerTransform;
-        [SerializeField] private Transform barnTransform;
-        [SerializeField] private Transform ostrichSpawnPoint;
+        private Transform barnTransform;
+        private Transform ostrichSpawnPoint;
 
+        public Transform _playerTransform;
         private Animator _animator;
         private int _facing = 0; // 0=front, 1=back, 2=side
         private SpriteRenderer _spriteRenderer;
@@ -50,7 +50,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             _animator = GetComponent<Animator>();
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _gun = GetComponentInChildren<EABLEnemyGun>();
-            _gun?.SetTarget(playerTransform);
             _aiPath = GetComponent<AIPath>();
             _destinationSetter = GetComponent<AIDestinationSetter>();
             Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
@@ -59,6 +58,24 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             if (_destinationSetter != null) _destinationSetter.enabled = false;
 
             SwitchPhase(1);
+        }
+
+        private void OnPlayerSpawned(object obj)
+        {
+            var player = obj as Transform;
+            if (player != null)
+            {
+                SetPlayer(player);
+            }
+        }
+
+        public void SetPlayer(Transform player)
+        {
+            _playerTransform = player;
+            _gun?.SetTarget(_playerTransform);
+
+            if (_destinationSetter != null)
+                _destinationSetter.target = _playerTransform;
         }
 
         private void Update()
@@ -105,14 +122,12 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
 
         private void HandleDeath()
         {
-            Debug.Log("Boss defeated!");
+            EABLDebug.Log("Boss defeated!");
             _animator?.SetTrigger(Hit);
             _animator?.SetBool(IsHitLocked, true);
             Manager.EventManager.InvokeEvent(EABLEventName.OnBossDeath, this);
 
             StopSpawnLoop();
-
-            // TODO: crying / end game
         }
 
         private void SwitchPhase(int phaseNumber)
@@ -143,7 +158,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             }
             else
             {
-                Debug.LogWarning("Boss has no gun assigned!");
+                EABLDebug.LogWarning("Boss has no gun assigned!");
             }
         }
 
@@ -151,7 +166,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         {
             barnTransform.GetChild(2).gameObject.SetActive(false);
             barnTransform.GetChild(3).gameObject.SetActive(true);
-            Debug.Log("Barn opened!");
+            EABLDebug.Log("Barn opened!");
         }
         
         private void TryStartSpawnLoop()
@@ -203,7 +218,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             if (_destinationSetter != null)
             {
                 _destinationSetter.enabled = true;
-                _destinationSetter.target = playerTransform;
+                _destinationSetter.target = _playerTransform;
             }
         }
 
@@ -250,5 +265,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
                 player.TakeDamage(player.GetHealth().GetHP());
             }
         }
+        
+        public void SetReferences(Transform player, Transform barn, Transform ostrichSpawn)
+        {
+            SetPlayer(player);
+            barnTransform = barn;
+            ostrichSpawnPoint = ostrichSpawn;
+        }
+
     }
 }

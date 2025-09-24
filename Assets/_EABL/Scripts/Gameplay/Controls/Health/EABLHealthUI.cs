@@ -11,8 +11,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
 {
     public class EABLHealthUI : EABLBaseMono
     {
-        //[SerializeField] private InterfaceReference<IEABLHealthProvider> _healthProvider;
-        //[SerializeField] private Image _healthImage;
         [SerializeField] private Slider hpSlider;
         private EABLHealth _health;
         
@@ -36,13 +34,14 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
             
             _health.OnDamageAction += UpdateUI;
             _health.OnHealAction += UpdateUI;
+            _health.OnDeathAction += () => UpdateUI(0, 0);
+            _health.OnHealthInitialized += () => UpdateUI(0, _health.GetHP());
             
             UpdateUI(0, _health.GetHP());
         }
 
         protected virtual void UpdateUI(float amount, float current)
         {
-            //_healthImage.fillAmount = _health.GetPercentage();
             if (hpSlider != null)
                 hpSlider.value = _health.GetPercentage();
         }

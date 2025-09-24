@@ -26,7 +26,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         private int _hitHash;
         private int _facingHash;
         private EABLPlayer _player;
-
+        
+        
         protected override void Awake()
         {
             base.Awake();
@@ -47,53 +48,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             _hitHash = Animator.StringToHash(hitTrigger);
             _facingHash = Animator.StringToHash(facingParam);
         }
-
-
-        /*private EABLHealth _health;
-        
-        private void Awake()
-        {
-            InitializeHP();
-        }
-
-        protected override void InitializeHealth()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        private void InitializeHP()
-        {
-            _health = new EABLHealth();
-            _health.OnDeathAction += () =>
-            {
-                //todo: Implement death logic here, e.g. show game over screen, respawn, etc.
-                //Destroy(this.transform.parent.gameObject);
-                Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
-                EABLDebug.Log("Player is dead");
-            };
-
-            _health.InitializeHealth(_initialHealth);
-        }
-
-        /*private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.gameObject.CompareTag("CarrotProjectile") ||
-                other.gameObject.CompareTag("Enemy"))
-            {
-                TakeDamage(1);
-                Destroy(other.gameObject);
-            }
-        }
-
-        public void TakeDamage(float amount)
-        {
-            _health.ReduceLife(amount);
-        }
-
-        public EABLHealth GetHealth()
-        {
-            return _health;
-        }*/
         
         protected override void InitializeHealth()
         {
@@ -156,6 +110,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                     return true;
             }
             return false;
+        }
+        
+        public void ResetHealth()
+        {
+            health.InitializeHealth(_initialHealth);
         }
     }
 }

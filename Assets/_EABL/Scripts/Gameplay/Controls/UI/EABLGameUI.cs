@@ -31,11 +31,13 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
         private void OnPlayerDeath(object obj)
         {
             gameOverPanel.SetActive(true);
+            EABLDebug.Log("Game Over UI Activated");
         }
 
         private void OnBossDeath(object obj)
         {
             victoryPanel.SetActive(true);
+            EABLDebug.Log("Victory UI Activated");
         }
 
         public void OnPlayAgainPressed()

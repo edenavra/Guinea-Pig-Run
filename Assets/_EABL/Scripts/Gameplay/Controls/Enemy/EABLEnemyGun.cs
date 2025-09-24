@@ -1,12 +1,21 @@
 using _EABL.Scripts.Gameplay.Controls.Boss;
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
+using _EABL.Scripts.Gameplay.Controls.Player;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
     public class EABLEnemyGun : EABLBaseGun
     {
-        [SerializeField] private Transform playerTarget; //TODO: maybe pass this trough manager
+        [SerializeField] private Transform playerTarget;
+        
+        private void Start()
+        {
+            if (playerTarget == null)
+            {
+                playerTarget = FindAnyObjectByType<EABLPlayer>().transform;
+            }
+        }
         protected override bool CanShoot()
         {
             var boss = GetComponentInParent<EABLBoss>();

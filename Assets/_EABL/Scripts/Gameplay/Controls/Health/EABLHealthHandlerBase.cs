@@ -7,6 +7,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
     {
         protected EABLHealth health;
 
+        protected virtual void OnEnable()
+        {
+            InitializeHealth();
+        }
+
         protected virtual void Awake()
         {
             health = new EABLHealth();

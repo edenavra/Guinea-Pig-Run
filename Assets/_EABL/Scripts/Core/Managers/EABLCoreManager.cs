@@ -2,6 +2,8 @@ using System;
 using _EABL.Scripts.Gameplay.Providers;
 using EABL.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
 
 namespace _EABL.Scripts.Core.Managers
 {
@@ -11,9 +13,9 @@ namespace _EABL.Scripts.Core.Managers
 
         public EABLEventManager EventManager;
 
-        public EABLSpawnManager SpawnManager;//spawn data
+        public EABLSpawnManager SpawnManager;
         
-        public EABLGameStateManager GameStateManager; // game state manager
+        public EABLGameStateManager GameStateManager; 
 
         public EABLCoreManager()
         {
@@ -22,18 +24,28 @@ namespace _EABL.Scripts.Core.Managers
 
         public void LoadManagers(Action onComplete)
         {
-            EABLDebug.Log("InitManagers");
+            var existingCore = GameObject.Find("CoreManagers");
+            if (existingCore != null)
+            {
+                EABLDebug.Log("[CoreManager] Destroying old CoreManagers");
+                UnityEngine.Object.Destroy(existingCore);
+            }
 
-            GameObject temp = new GameObject("MonoManager");
-            temp.AddComponent<EABLMonoManagerObject>();
+            EABLDebug.Log("[CoreManager] Init Managers");
 
-            EventManager = new();
-            SpawnManager = new();
+            var go = new GameObject("CoreManagers");
+            UnityEngine.Object.DontDestroyOnLoad(go);
+
+            go.AddComponent<EABLMonoManagerObject>();
+
+            EventManager = new EABLEventManager();
+            SpawnManager = go.AddComponent<EABLSpawnManager>();
             SpawnManager.Init();
-            GameStateManager = new();
-            
-            
+
+            GameStateManager = go.AddComponent<EABLGameStateManager>();
+
             onComplete?.Invoke();
         }
+        
     }
 }

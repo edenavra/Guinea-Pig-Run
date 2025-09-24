@@ -50,7 +50,8 @@ namespace EABL.Core
         OnBossDeath,
         OnGameReset,
         OnGameOver,
-        OnVictory
+        OnVictory,
+        OnPlayerSpawned
     }
 
 }

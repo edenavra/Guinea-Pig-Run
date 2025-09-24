@@ -2,6 +2,7 @@ using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using _EABL.Scripts.Gameplay.Providers;
+using EABL.Core;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -38,8 +39,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         
         private void OnEnable()
         {
-            var hitBox = GetComponent<EABLEnemyHitBox>();
-            hitBox?.ResetHealth();
             _state = AnimalState.Idle;
             _moveDirection = Vector2.right;
             _lastNonZeroMoveDir = Vector2.down;
@@ -60,7 +59,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 Activate();
-                Debug.Log("Animal activated!");
+                EABLDebug.Log("Animal activated!");
             }
 #endif
             if (_state == AnimalState.Aggressive)
@@ -80,7 +79,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             _moveDirection = GetRandomDirection();
             _lastNonZeroMoveDir = _moveDirection;
             Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
-            //GetComponent<Animator>()?.SetTrigger("Angry");
         }
 
         private void Move()
@@ -137,7 +135,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 HandlePlayerCollision(other);
             }
             else 
-            //if (other.CompareTag("Obstacle") || other.CompareTag("Wall"))
             {
                 ChangeDirectionOnWallHit();
                 UpdateVisuals(); 
@@ -187,7 +184,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Vector2 bulletDir = proj.Direction.normalized;
                 _moveDirection = Vector2.Perpendicular(bulletDir).normalized;
             }
-            //proj.ReturnToPool();
         }
 
         private void OnDestroy()
@@ -202,6 +198,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         {
             var hitBox = GetComponent<EABLEnemyHitBox>();
             hitBox?.ResetHealth();
+            
+            transform.position = Manager.SpawnManager.CurrentLevelConfig.ostrichSpawnPoint;
             
             if (Manager.SpawnManager.EnemyProvider != null)
                 Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);

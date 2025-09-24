@@ -15,8 +15,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
         public float currentHealth = 100;
         
         public Dictionary<float, List<EABLHealthAction>> OnHPReached = new();
+        public Action OnHealthInitialized;
 
-        
         public void ReduceLife(float amount)
         {
             currentHealth -= amount;
@@ -91,6 +91,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
         public void InitializeHealth(int i)
         {
             currentHealth = maxHealth = i;
+            OnHealthInitialized?.Invoke();
         }
 
         public float GetPercentage()

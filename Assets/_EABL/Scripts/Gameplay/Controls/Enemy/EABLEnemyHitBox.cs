@@ -10,18 +10,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private EABLHealth _health;
         private int _initialHealth = 2;
 
-        /*private void Awake()
-        {
-            _health = new EABLHealth();
-            _health.InitializeHealth(5); 
-
-            _health.OnDeathAction += () =>
-            {
-                Destroy(gameObject);
-                EABLDebug.Log("Enemy died");
-            };
-        }*/
-
         protected override void InitializeHealth()
         {
             health.InitializeHealth(_initialHealth);
@@ -31,7 +19,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private void HandleDeath()
         {
             Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
-            ResetHealth(); 
+            GetComponentInChildren<EABLAnimalEnemy>().ResetEnemy();
             Manager.SpawnManager.GenericPool.Return(PoolKey, this);
         }
         
@@ -39,26 +27,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         {
             health.InitializeHealth(_initialHealth);
         }
-
-
-        /*public void TakeDamage(float damage)
-        {
-            _health.ReduceLife(damage);
-        }
-
-        public EABLHealth GetHealth()
-        {
-            return _health;
-        }*/
-
-        /*private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (other.CompareTag("BulletPlayer"))
-            {
-                TakeDamage(1);
-                Destroy(other.gameObject);
-            }
-        }*/
         
     }
 }
