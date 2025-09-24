@@ -47,9 +47,10 @@ namespace _EABL.Scripts.Core.Managers
     public enum EABLGameState
     {
         None,
+        Loading,
         Playing,
-        Paused,
-        GameOver
+        GameOver,
+        Victory
     }
 
 }

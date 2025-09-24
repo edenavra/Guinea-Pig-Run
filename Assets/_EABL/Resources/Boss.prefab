@@ -313,6 +313,7 @@ Transform:
   - {fileID: 5044598005417131681}
   - {fileID: 3294456464424804823}
   - {fileID: 7089533394164274217}
+  - {fileID: 5878434944783792745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8931262929168524621
@@ -705,6 +706,93 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &4957951817297152762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5878434944783792745}
+  - component: {fileID: 7681018966036011454}
+  m_Layer: 0
+  m_Name: A*
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5878434944783792745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4957951817297152762}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.509907, y: -7.896849, z: 0.0039474103}
+  m_LocalScale: {x: 1.4285715, y: 1.4285715, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1066964538062967631}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7681018966036011454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4957951817297152762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78396926cbbfc4ac3b48fc5fc34a87d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  data:
+    dataString: UEsDBBQAAAgIAAAQIez/Vv4NaAIAACIFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFlVE1z2jAQ/SuMziVjExqgt9YhpIckTGgnF18We401CMmjjwDJ8N+7km3suCfE27e7761W/mRcmgozq/RK8/xJ5ch+jJg/s2+jLviIJ9gpueEf2HLeeG5LT4LAeQXLFeGxTzPqgFbz7KfcCU+OCHSSF0oflvkOE2WsIbgAYZBCWlmfLQn6HLET/YwXPuVMp8nMnz7otIhGFzpmKC3qHnVyM4lv5/O7+WI5jmZNWptU5ziZCThUmHsDXWo8b9hxTZNkrWF4G5kSgptGF7PnKvhOoDKOXBEh50A+gxjPL5HvSus195NfisKgbSRpON9zTeOqq7Jfqp7hAcy+1vUOwgUBk3ktqq769B9hHIdwodXhsW0cR76JLXm2f4VzBsb2ptyH778qd/IIYg9bgW8lyme10srJnIJWO5/qDE7uu79Xb0mJ2b7Da6kD0FXdwKPB7XgPl2D/lAh+2PrQzbQGNkKFgYdNQE1X85sEhz0xTQlCvYq/Bv/Arr9QTeCBa2Mp1LiUXt5WOe2pbBlm5t04mygtMcCN6AolCHteUxk7vMNBrNd2EHkA/3Sa5k2sfRGDlAB3/CgahNbqeL0sU6rjE5ryxVnBJXaifeCZ5pQoKesV68+kTds4XUDWS9s5nn9dLTaPt3kM0xnE8e33xR2MF7ewhVk0nUzvimxRTFnYPS7JJ4h1LbQZD92a7IpL2rP2izJaaajCuucajiv+cVB9gVwWapNpRPlSl7gqR01d6F3my5zThDZoLZfhwtlnyoTK9pin155psLo8WQ1pVyVlFX9X1iMpS8I3JGUevi7zWuM7x6Nv3ha7sMs/UEsDBBQAAAgIAAAQIexr7W3NbQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrSShWFSimGiiXmioaGxqaVZoq6lcWJSormBiZGJWVqyZZqJUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAAAQIez/Vv4NaAIAACIFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAAAQIexr7W3NbQAAAHgAAAAJACQAAAAAAAAAAAAAALUCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAbQMAAAAA
+    upgradeData: 
+    file_cachedStartup: {fileID: 0}
+    data_cachedStartup: 
+    cacheStartup: 0
+  showNavGraphs: 1
+  showUnwalkableNodes: 1
+  debugMode: 0
+  debugFloor: 0
+  debugRoof: 1
+  manualDebugFloorRoof: 0
+  showSearchTree: 0
+  unwalkableNodeDebugSize: 0.3
+  logPathResults: 1
+  maxNearestNodeDistance: 100
+  scanOnStartup: 1
+  fullGetNearestSearch: 0
+  prioritizeGraphs: 0
+  prioritizeGraphsLimit: 1
+  colorSettings:
+    _SolidColor: {r: 0.11764706, g: 0.4, b: 0.7882353, a: 0.9}
+    _UnwalkableNode: {r: 1, g: 0, b: 0, a: 0.5}
+    _BoundsHandles: {r: 0.29, g: 0.454, b: 0.741, a: 0.9}
+    _ConnectionLowLerp: {r: 0, g: 1, b: 0, a: 0.5}
+    _ConnectionHighLerp: {r: 1, g: 0, b: 0, a: 0.5}
+    _MeshEdgeColor: {r: 0, g: 0, b: 0, a: 0.5}
+    _AreaColors:
+    - {r: 0, g: 0, b: 0, a: 0}
+  tagNames: []
+  heuristic: 2
+  heuristicScale: 1
+  threadCount: 1
+  maxFrameTime: 1
+  batchGraphUpdates: 0
+  graphUpdateBatchingInterval: 0.2
+  euclideanEmbedding:
+    mode: 0
+    seed: 0
+    pivotPointRoot: {fileID: 0}
+    spreadOutCount: 1
+  showGraphs: 1
 --- !u!1 &6706894715280537177
 GameObject:
   m_ObjectHideFlags: 0
