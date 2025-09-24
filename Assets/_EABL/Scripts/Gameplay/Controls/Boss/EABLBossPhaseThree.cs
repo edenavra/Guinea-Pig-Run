@@ -5,8 +5,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
     public class EABLBossPhaseThree : EABLBaseBossPhase, IEABLBossPhase
     {
-        public EABLBossPhaseThree(Action followPlayer) : base(0.5f)
+        public EABLBossPhaseThree(Action stopSpawnLoop, Action followPlayer) : base(0.5f)
         {
+            actions.Add(stopSpawnLoop);
             actions.Add(followPlayer);
         }
 

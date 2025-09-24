@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Core.Managers;
 using _EABL.Scripts.Gameplay.Controls.Enemy;
@@ -10,7 +8,6 @@ using _EABL.Scripts.Gameplay.Controls.Player;
 using EABL.Core;
 using UnityEngine;
 using Pathfinding;
-using Unity.VisualScripting;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
@@ -26,6 +23,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         [SerializeField] private Transform ostrichSpawnPoint;
 
         private Animator _animator;
+        private int _facing = 0; // 0=front, 1=back, 2=side
         private SpriteRenderer _spriteRenderer;
         private Transform _transform;
         private Vector3 _lastPosition;
@@ -34,18 +32,17 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         private EABLBossPhaseOne _phaseOne;
         private EABLBossPhaseTwo _phaseTwo;
         private EABLBossPhaseThree _phaseThree;
+        private int _currentPhaseNumber = 1;
 
         private EABLEnemyGun _gun;
         private bool _canShoot;
         
         private AIPath _aiPath;
         private AIDestinationSetter _destinationSetter;
-        private int _currentPhaseNumber = 1;
+        
         private bool _reachedBarn = false;
-        private const float OstrichSpawnCooldown = 10f;
-        private bool _isSpawningOstriches = false;
 
-        private int _facing = 0; // 0=front, 1=back, 2=side
+        private EABLEnemySpawner _ostrichSpawner;
 
         private void Start()
         {
@@ -89,11 +86,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             }
 
             _lastPosition = transform.position;
-            
-            if(Input.GetKeyDown(KeyCode.K))
-            {
-                TakeDamage(10);
-            }
         }
 
         protected override void InitializeHealth()
@@ -118,6 +110,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             _animator?.SetBool(IsHitLocked, true);
             Manager.EventManager.InvokeEvent(EABLEventName.OnBossDeath, this);
 
+            StopSpawnLoop();
+
             // TODO: crying / end game
         }
 
@@ -135,9 +129,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
                     _currentPhase = _phaseTwo;
                     break;
                 case 3:
-                    _phaseThree = new EABLBossPhaseThree(StartChasingPlayer);
+                    _phaseThree = new EABLBossPhaseThree(StopSpawnLoop, StartChasingPlayer);
                     _currentPhase = _phaseThree;
-                    _isSpawningOstriches = false;
                     break;
             }
         }
@@ -154,11 +147,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             }
         }
 
-        private void WalkToBarn()
-        {
-            _transform.position = barnTransform.position;
-        }
-
         private void OpenBarn()
         {
             barnTransform.GetChild(2).gameObject.SetActive(false);
@@ -168,41 +156,25 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         
         private void TryStartSpawnLoop()
         {
-            if (!_isSpawningOstriches)
+            if (_ostrichSpawner == null && ostrichSpawnPoint != null)
             {
-                _isSpawningOstriches = true;
-                StartCoroutine(SpawnOstrichesLoop());
+                _ostrichSpawner = Manager.SpawnManager.CreateSpawner(
+                    "OstrichSpawner",
+                    ostrichSpawnPoint,
+                    "AnimalEnemy",  
+                    2,               
+                    10f             
+                );
             }
+
+            _ostrichSpawner?.StartSpawning();
         }
 
-        private IEnumerator SpawnOstrichesLoop()
+        private void StopSpawnLoop()
         {
-            yield return new WaitForSeconds(1f); 
-
-            while (_currentPhaseNumber == 2) 
+            if (_ostrichSpawner != null)
             {
-                SpawnOstriches(2); 
-                yield return new WaitForSeconds(OstrichSpawnCooldown);
-            }
-        }
-        private void SpawnOstriches(int count)
-        {
-            if (ostrichSpawnPoint == null)
-            {
-                Debug.LogWarning("Ostrich spawn point not assigned!");
-                return;
-            }
-
-            for (int i = 0; i < count; i++)
-            {
-                var animal = Manager.SpawnManager.GenericPool.Get<EABLAnimalEnemy>("AnimalEnemy");
-                if (animal == null) continue;
-
-                Vector3 spawnOffset = UnityEngine.Random.insideUnitCircle * 0.5f; // פיזור קל
-                Vector3 spawnPos = ostrichSpawnPoint.position + (Vector3)spawnOffset;
-
-                animal.transform.position = spawnPos;
-                animal.Activate();
+                _ostrichSpawner.StopSpawning();
             }
         }
         
@@ -248,12 +220,12 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
 
             if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
             {
-                newFacing = 2; // צד
+                newFacing = 2; 
                 _spriteRenderer.flipX = direction.x < 0;
             }
             else
             {
-                newFacing = direction.y > 0 ? 1 : 0; // 1=back, 0=front
+                newFacing = direction.y >= 0 ? 1 : 0; // 1=back, 0=front
             }
 
             if (newFacing != _facing)
