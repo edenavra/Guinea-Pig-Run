@@ -30,10 +30,16 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         
         private void HandleDeath()
         {
-            // חזרה לבריכה במקום הריסה
             Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
+            ResetHealth(); 
             Manager.SpawnManager.GenericPool.Return(PoolKey, this);
         }
+        
+        public void ResetHealth()
+        {
+            health.InitializeHealth(_initialHealth);
+        }
+
 
         /*public void TakeDamage(float damage)
         {

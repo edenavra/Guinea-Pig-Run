@@ -9,10 +9,23 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
         [SerializeField] private GameObject gameOverPanel;
         [SerializeField] private GameObject victoryPanel;
 
-        private void Start()
+        private void OnEnable()
         {
             Manager.EventManager.AddListener(EABLEventName.OnPlayerDeath, OnPlayerDeath);
             Manager.EventManager.AddListener(EABLEventName.OnBossDeath, OnBossDeath);
+            Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
+        }
+        private void OnDisable()
+        {
+            Manager.EventManager.RemoveListener(EABLEventName.OnPlayerDeath, OnPlayerDeath);
+            Manager.EventManager.RemoveListener(EABLEventName.OnBossDeath, OnBossDeath);
+            Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, OnGameReset);
+        }
+
+        private void OnGameReset(object obj)
+        {
+            victoryPanel.SetActive(false);
+            gameOverPanel.SetActive(false);
         }
 
         private void OnPlayerDeath(object obj)
@@ -27,8 +40,7 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
 
         public void OnPlayAgainPressed()
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Loading");
+            Manager.GameStateManager.RestartGame();
         }
     }
-
 }

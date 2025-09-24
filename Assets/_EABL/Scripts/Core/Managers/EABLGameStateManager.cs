@@ -1,7 +1,7 @@
 using _EABL.Scripts.Core.BaseMono;
-using EABL.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using EABL.Core;
 
 namespace _EABL.Scripts.Core.Managers
 {
@@ -13,6 +13,7 @@ namespace _EABL.Scripts.Core.Managers
         {
             CurrentState = EABLGameState.Playing;
             Manager.EventManager.AddListener(EABLEventName.OnPlayerDeath, OnPlayerDied);
+            Manager.EventManager.AddListener(EABLEventName.OnBossDeath, OnBossDied);
         }
 
         private void OnPlayerDied(object obj)
@@ -20,30 +21,47 @@ namespace _EABL.Scripts.Core.Managers
             if (CurrentState != EABLGameState.Playing) return;
 
             CurrentState = EABLGameState.GameOver;
-            ShowGameOverUI();
+            //ShowGameOverUI();
+        }
+
+        private void OnBossDied(object obj)
+        {
+            if (CurrentState != EABLGameState.Playing) return;
+
+            CurrentState = EABLGameState.Victory;
+            //ShowVictoryUI();
         }
 
         private void ShowGameOverUI()
         {
-            //todo: add canvas to scene
             var gameOverCanvas = GameObject.Find("GameOverCanvas");
-            if (gameOverCanvas != null)
-            {
-                gameOverCanvas.SetActive(true);
-            }
+            if (gameOverCanvas != null) gameOverCanvas.SetActive(true);
+        }
+
+        private void ShowVictoryUI()
+        {
+            var victoryCanvas = GameObject.Find("VictoryCanvas");
+            if (victoryCanvas != null) victoryCanvas.SetActive(true);
         }
 
         public void RestartGame()
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Manager.EventManager.InvokeEvent(EABLEventName.OnGameReset, null);
+            
+            CurrentState = EABLGameState.Loading;
+
+            SceneManager.LoadScene("Loading");
         }
 
-        public void ExitToMainMenu()
+        /*public void ExitToMainMenu()
         {
-            SceneManager.LoadScene(0); // נניח שהסצנה הראשית היא 0
-        }
+            Manager.SpawnManager.Reset();
+            CurrentState = EABLGameState.Loading;
+
+            SceneManager.LoadScene(0); 
+        }*/
     }
-    
+
     public enum EABLGameState
     {
         None,
@@ -52,6 +70,4 @@ namespace _EABL.Scripts.Core.Managers
         GameOver,
         Victory
     }
-
 }
-

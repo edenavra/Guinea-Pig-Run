@@ -60,6 +60,11 @@ namespace _EABL.Scripts.Gameplay.Providers
                 _enemies.Remove(enemy);
             }
         }
+        
+        public void ClearAll()
+        {
+            _enemies.Clear();
+        }
     }
 }
 

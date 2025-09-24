@@ -48,5 +48,6 @@ namespace EABL.Core
         OnDamageAction,
         OnPlayerDeath,
         OnBossDeath,
+        OnGameReset
     }
 }

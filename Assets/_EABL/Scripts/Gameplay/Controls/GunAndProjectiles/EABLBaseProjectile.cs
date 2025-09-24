@@ -1,5 +1,6 @@
 using System.Collections;
 using _EABL.Scripts.Core.BaseMono;
+using EABL.Core;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
@@ -11,11 +12,20 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         
         private Transform _target;
         private Coroutine _flyRoutine;
-        //private EABLProjectilePool _pool;
         public EABLProjectileType _projectileType;
         private string _poolKey;
         
         public Vector2 Direction { get; private set; }
+        
+        protected virtual void OnEnable()
+        {
+            Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
+        }
+
+        protected virtual void OnDisable()
+        {
+            Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, OnGameReset);
+        }
 
         public void Setup(EABLProjectileType projectileType)
         {
@@ -58,7 +68,11 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         {
             if (_flyRoutine != null) StopCoroutine(_flyRoutine);
             Manager.SpawnManager.GenericPool.Return(_poolKey, this);
-            //_pool.ReturnBullet(_projectilleType, this);
+        }
+        
+        private void OnGameReset(object obj)
+        {
+            ReturnToPool();
         }
 
         protected abstract void OnTriggerEnter2D(Collider2D collision);

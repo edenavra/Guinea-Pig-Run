@@ -1,11 +1,15 @@
 using System.Collections;
+using System.Collections.Generic;
+using _EABL.Scripts.Core.BaseMono;
 using UnityEngine;
+using EABL.Core;
 using _EABL.Scripts.Core.Managers;
-using _EABL.Scripts.Gameplay.Controls.Enemy;
+using NUnit.Framework;
+using Unity.VisualScripting;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
-    public class EABLEnemySpawner : MonoBehaviour
+    public class EABLEnemySpawner : EABLBaseMono
     {
         [SerializeField] private string enemyPoolKey;
         [SerializeField] private Transform spawnPoint;
@@ -14,6 +18,15 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         [SerializeField] private bool autoStart = false;
 
         private Coroutine _spawnRoutine;
+        private List<EABLAnimalEnemy> _spawnedEnemies = new();
+        void OnEnable()
+        {
+            Manager.EventManager.AddListener(EABLEventName.OnGameReset, ResetSpawner);
+        }
+        void OnDisable()
+        {
+            Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, ResetSpawner);
+        }
 
         private void Start()
         {
@@ -68,13 +81,28 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
             for (int i = 0; i < spawnCount; i++)
             {
-                var enemy = EABLCoreManager.Instance.SpawnManager.GenericPool.Get<EABLAnimalEnemy>(enemyPoolKey);
+                var enemy = Manager.SpawnManager.GenericPool.Get<EABLAnimalEnemy>(enemyPoolKey);
                 if (enemy == null) continue;
-
+                
+                _spawnedEnemies.Add(enemy);
                 Vector3 offset = Random.insideUnitCircle * 0.5f;
                 enemy.transform.position = spawnPoint.position + offset;
                 enemy.Activate();
             }
+        }
+        public void ResetSpawner(object obj)
+        {
+            StopSpawning();
+
+            foreach (var enemy in _spawnedEnemies)
+            {
+                if (enemy != null)
+                {
+                    enemy.ResetEnemy();
+                }
+            }
+
+            _spawnedEnemies.Clear();
         }
     }
 }

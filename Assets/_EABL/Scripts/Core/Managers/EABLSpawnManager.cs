@@ -1,12 +1,14 @@
 using System.Collections.Generic;
+using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Core.Managers;
 using _EABL.Scripts.Gameplay.Controls.Enemy;
+using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Providers;
 using UnityEngine;
 
 namespace EABL.Core
 {
-    public class EABLSpawnManager
+    public class EABLSpawnManager : EABLBaseMono
     {
         public EABLEnemiesProvider EnemyProvider { get; set; }
         public EABLGenericPoolManager GenericPool { get; private set; }
@@ -58,5 +60,13 @@ namespace EABL.Core
                 }
             }
         }
+        
+        public void Reset()
+        {
+            _spawners.Clear();
+
+            EnemyProvider.ClearAll();
+        }
+
     }
 }

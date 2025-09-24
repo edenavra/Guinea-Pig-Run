@@ -38,7 +38,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         
         private void OnEnable()
         {
-            // Reset state when enabled
+            var hitBox = GetComponent<EABLEnemyHitBox>();
+            hitBox?.ResetHealth();
             _state = AnimalState.Idle;
             _moveDirection = Vector2.right;
             _lastNonZeroMoveDir = Vector2.down;
@@ -196,5 +197,17 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
             }
         }
+        
+        public void ResetEnemy()
+        {
+            var hitBox = GetComponent<EABLEnemyHitBox>();
+            hitBox?.ResetHealth();
+            
+            if (Manager.SpawnManager.EnemyProvider != null)
+                Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
+
+            Manager.SpawnManager.GenericPool.Return("AnimalEnemy", this);
+        }
+
     }
 }

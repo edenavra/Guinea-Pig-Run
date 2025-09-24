@@ -28,7 +28,7 @@ namespace _EABL.Scripts.Core.Managers
             _globalPoolRoot = rootGO.transform;
         }
 
-        public T Get<T>(string prefabName) where T : MonoBehaviour
+        public T Get<T>(string prefabName) where T : EABLBaseMono
         {
             if (!_pools.TryGetValue(prefabName, out var poolData))
             {
@@ -76,7 +76,7 @@ namespace _EABL.Scripts.Core.Managers
             poolData.Pool.Enqueue(instance);
         }
 
-        public void Preload<T>(string prefabName, int amount) where T : MonoBehaviour
+        public void Preload<T>(string prefabName, int amount) where T : EABLBaseMono
         {
             for (int i = 0; i < amount; i++)
             {
