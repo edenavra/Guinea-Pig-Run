@@ -1,6 +1,7 @@
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace _EABL.Scripts.Gameplay.Controls.PowerUps
 {
@@ -28,6 +29,7 @@ namespace _EABL.Scripts.Gameplay.Controls.PowerUps
         {
             if (collision.CompareTag("Player") && collision.TryGetComponent(out EABLPlayerGun p))
             {
+                GetComponentInChildren<VisualEffect>().SendEvent("OnPlay");
                 player = p;
                 playerInside = true;
                 hayTimer = 0f;

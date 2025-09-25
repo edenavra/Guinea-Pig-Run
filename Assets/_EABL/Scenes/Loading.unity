@@ -721,6 +721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   loadingBar: {fileID: 1964454410}
+  fillSpeed: 2
 --- !u!4 &1017267031
 Transform:
   m_ObjectHideFlags: 0

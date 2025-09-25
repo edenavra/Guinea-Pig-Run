@@ -1,6 +1,7 @@
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace _EABL.Scripts.Gameplay.Controls.PowerUps
 {
@@ -13,6 +14,7 @@ namespace _EABL.Scripts.Gameplay.Controls.PowerUps
         {
             if (collision.CompareTag("Player") && collision.TryGetComponent(out EABLPlayer player))
             {
+                GetComponentInChildren<VisualEffect>().SendEvent("OnPlay");
                 player.BoostSpeed(boostFactor, boostDuration);
             }
         }
