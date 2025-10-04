@@ -13,6 +13,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         protected override void InitializeHealth()
         {
             health.InitializeHealth(_initialHealth);
+            health.OnDamageAction += (amount, currentHp) =>
+            {
+                if (amount > 0f)
+                {
+                    Manager.SoundManager.PlaySound("AnimalHit", transform);
+                }
+            };
             health.OnDeathAction += HandleDeath;
         }
         

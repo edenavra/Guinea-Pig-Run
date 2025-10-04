@@ -12,10 +12,9 @@ namespace _EABL.Scripts.Core.Managers
         public static EABLCoreManager Instance { get; private set; }
 
         public EABLEventManager EventManager;
-
         public EABLSpawnManager SpawnManager;
-        
-        public EABLGameStateManager GameStateManager; 
+        public EABLGameStateManager GameStateManager;
+        public EABLSoundManager SoundManager;
 
         public EABLCoreManager()
         {
@@ -41,7 +40,7 @@ namespace _EABL.Scripts.Core.Managers
             EventManager = new EABLEventManager();
             SpawnManager = go.AddComponent<EABLSpawnManager>();
             SpawnManager.Init();
-
+            SoundManager = go.AddComponent<EABLSoundManager>();
             GameStateManager = go.AddComponent<EABLGameStateManager>();
 
             onComplete?.Invoke();

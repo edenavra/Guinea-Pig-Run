@@ -60,6 +60,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                 if (amount > 0f)
                 {
                     TryTriggerHit();
+                    Manager.SoundManager.PlaySound("PlayerHit", transform);
                     EABLDebug.Log($"Player took {amount} damage, current HP: {currentHp}");
                 }
             };

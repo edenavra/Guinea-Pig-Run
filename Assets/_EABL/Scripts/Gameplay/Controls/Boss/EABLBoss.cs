@@ -109,7 +109,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         {
             health.InitializeHealth(100);
             health.AddHPAction(70, new EABLHealthAction(() => SwitchPhase(2)));
-            health.AddHPAction(20, new EABLHealthAction(() => SwitchPhase(3)));
+            health.AddHPAction(30, new EABLHealthAction(() => SwitchPhase(3)));
             health.OnDeathAction += HandleDeath;
         }
 
@@ -118,6 +118,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             base.TakeDamage(amount);
             _animator?.SetTrigger(Hit);
             _animator?.SetBool(IsHitLocked, true);
+            Manager.SoundManager.PlaySound("BossHit", transform);
         }
 
         private void HandleDeath()

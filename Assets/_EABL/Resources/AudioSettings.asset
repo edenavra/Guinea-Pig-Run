@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f79ab2d85c4cf98c5a7bceb5580df7, type: 3}
+  m_Name: AudioSettings
+  m_EditorClassIdentifier: 
+  audioConfigs:
+  - name: Background
+    clip: {fileID: 8300000, guid: 97cd40b3fb19f416386786d9db179057, type: 3}
+    volume: 0.1
+    loop: 1
+  - name: BossHit
+    clip: {fileID: 8300000, guid: d5130a30ccbfe4e2791f7439e797990b, type: 3}
+    volume: 1
+    loop: 0
+  - name: PlayerHit
+    clip: {fileID: 8300000, guid: d6d146a8cc5324605a2a590b98198f38, type: 3}
+    volume: 0.5
+    loop: 0
+  - name: PlayerDie
+    clip: {fileID: 8300000, guid: 8e3b8b73695294d209fbf7080a8d482a, type: 3}
+    volume: 0.5
+    loop: 0
+  - name: Lose
+    clip: {fileID: 8300000, guid: f89be2c4422d841be84e7f67da454ac0, type: 3}
+    volume: 0.2
+    loop: 0
+  - name: Win
+    clip: {fileID: 8300000, guid: 453812b67b8114ecda3ceb768c5fcb57, type: 3}
+    volume: 0.2
+    loop: 0
+  - name: BossDie
+    clip: {fileID: 8300000, guid: f4237eab386954dd5ae1c8743bcacf5a, type: 3}
+    volume: 0.5
+    loop: 0
+  - name: AnimalHit
+    clip: {fileID: 8300000, guid: 3574f636e95324fd1bd03d862d0a5eed, type: 3}
+    volume: 0.2
+    loop: 0

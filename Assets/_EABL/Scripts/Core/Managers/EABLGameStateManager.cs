@@ -12,6 +12,7 @@ namespace _EABL.Scripts.Core.Managers
         private void Start()
         {
             CurrentState = EABLGameState.Playing;
+            Manager.SoundManager.PlaySound("Background", this.transform);
         }
         
         private void OnEnable()
@@ -32,6 +33,10 @@ namespace _EABL.Scripts.Core.Managers
 
             CurrentState = EABLGameState.GameOver;
             Manager.EventManager.InvokeEvent(EABLEventName.OnGameOver, null);
+            Time.timeScale = 0f;
+            Manager.SoundManager.StopAllSounds();
+            Manager.SoundManager.PlaySound("PlayerDie", this.transform);
+            Manager.SoundManager.PlaySound("Lose", this.transform);
             EABLDebug.Log("Game Over");
         }
 
@@ -41,15 +46,21 @@ namespace _EABL.Scripts.Core.Managers
 
             CurrentState = EABLGameState.Victory;
             Manager.EventManager.InvokeEvent(EABLEventName.OnVictory, null);
+            Time.timeScale = 0f;
+            Manager.SoundManager.StopAllSounds();
+            Manager.SoundManager.PlaySound("BossDie", this.transform);
+            Manager.SoundManager.PlaySound("Win", this.transform);
             EABLDebug.Log("Victory!");
         }
 
         public void RestartGame()
         {
             Manager.EventManager.InvokeEvent(EABLEventName.OnGameReset, null);
-            
-            CurrentState = EABLGameState.Loading;
-
+            Time.timeScale = 1f;
+            CurrentState = EABLGameState.Loading; 
+            Manager.SoundManager.StopAllSounds();
+            Manager.SoundManager.PlaySound("Background", this.transform);
+                
             SceneManager.LoadScene("Loading");
         }
     }
