@@ -1,30 +1,28 @@
-using _EABL.Scripts.Core.BaseMono;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using EABL.Core;
 
 namespace _EABL.Scripts.Core.Managers
 {
-    public class EABLGameStateManager : EABLBaseMono
+    public class EABLGameStateManager : IDisposable
     {
         public EABLGameState CurrentState { get; private set; }
-
-        private void Start()
+        private Transform _soundTransform;
+        public void Init(Transform soundTransform)
         {
             CurrentState = EABLGameState.Playing;
-            Manager.SoundManager.PlaySound("Background", this.transform);
+            _soundTransform = soundTransform;
+
+            EABLCoreManager.Instance.EventManager.AddListener(EABLEventName.OnPlayerDeath, OnPlayerDied);
+            EABLCoreManager.Instance.EventManager.AddListener(EABLEventName.OnBossDeath, OnBossDied);
+            EABLCoreManager.Instance.SoundManager.PlaySound("Background", _soundTransform);
         }
         
-        private void OnEnable()
+        public void Dispose()
         {
-            Manager.EventManager.AddListener(EABLEventName.OnPlayerDeath, OnPlayerDied);
-            Manager.EventManager.AddListener(EABLEventName.OnBossDeath, OnBossDied);
-        }
-        private void OnDisable()
-        {
-            if (Manager?.EventManager == null) return;
-            Manager.EventManager.RemoveListener(EABLEventName.OnPlayerDeath, OnPlayerDied);
-            Manager.EventManager.RemoveListener(EABLEventName.OnBossDeath, OnBossDied);
+            EABLCoreManager.Instance.EventManager.RemoveListener(EABLEventName.OnPlayerDeath, OnPlayerDied);
+            EABLCoreManager.Instance.EventManager.RemoveListener(EABLEventName.OnBossDeath, OnBossDied);
         }
 
         private void OnPlayerDied(object obj)
@@ -32,11 +30,11 @@ namespace _EABL.Scripts.Core.Managers
             if (CurrentState != EABLGameState.Playing) return;
 
             CurrentState = EABLGameState.GameOver;
-            Manager.EventManager.InvokeEvent(EABLEventName.OnGameOver, null);
+            EABLCoreManager.Instance.EventManager.InvokeEvent(EABLEventName.OnGameOver, null);
             Time.timeScale = 0f;
-            Manager.SoundManager.StopAllSounds();
-            Manager.SoundManager.PlaySound("PlayerDie", this.transform);
-            Manager.SoundManager.PlaySound("Lose", this.transform);
+            EABLCoreManager.Instance.SoundManager.StopAllSounds();
+            EABLCoreManager.Instance.SoundManager.PlaySound("PlayerDie", _soundTransform);
+            EABLCoreManager.Instance.SoundManager.PlaySound("Lose", _soundTransform);
             EABLDebug.Log("Game Over");
         }
 
@@ -45,22 +43,21 @@ namespace _EABL.Scripts.Core.Managers
             if (CurrentState != EABLGameState.Playing) return;
 
             CurrentState = EABLGameState.Victory;
-            Manager.EventManager.InvokeEvent(EABLEventName.OnVictory, null);
+            EABLCoreManager.Instance.EventManager.InvokeEvent(EABLEventName.OnVictory, null);
             Time.timeScale = 0f;
-            Manager.SoundManager.StopAllSounds();
-            Manager.SoundManager.PlaySound("BossDie", this.transform);
-            Manager.SoundManager.PlaySound("Win", this.transform);
+            EABLCoreManager.Instance.SoundManager.StopAllSounds();
+            EABLCoreManager.Instance.SoundManager.PlaySound("BossDie", _soundTransform);
+            EABLCoreManager.Instance.SoundManager.PlaySound("Win", _soundTransform);
             EABLDebug.Log("Victory!");
         }
 
         public void RestartGame()
         {
-            Manager.EventManager.InvokeEvent(EABLEventName.OnGameReset, null);
+            EABLCoreManager.Instance.EventManager.InvokeEvent(EABLEventName.OnGameReset, null);
             Time.timeScale = 1f;
             CurrentState = EABLGameState.Loading; 
-            Manager.SoundManager.StopAllSounds();
-            Manager.SoundManager.PlaySound("Background", this.transform);
-                
+            EABLCoreManager.Instance.SoundManager.StopAllSounds();
+            EABLCoreManager.Instance.SoundManager.PlaySound("Background", _soundTransform);
             SceneManager.LoadScene("Loading");
         }
     }

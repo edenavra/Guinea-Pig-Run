@@ -75,14 +75,5 @@ namespace _EABL.Scripts.Core.Managers
             instance.gameObject.SetActive(false);
             poolData.Pool.Enqueue(instance);
         }
-
-        public void Preload<T>(string prefabName, int amount) where T : EABLBaseMono
-        {
-            for (int i = 0; i < amount; i++)
-            {
-                var instance = Get<T>(prefabName);
-                Return(prefabName, instance);
-            }
-        }
     }
 }

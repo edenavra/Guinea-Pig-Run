@@ -1,9 +1,6 @@
 using System;
-using _EABL.Scripts.Gameplay.Providers;
 using EABL.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using Object = UnityEngine.Object;
 
 namespace _EABL.Scripts.Core.Managers
 {
@@ -29,19 +26,15 @@ namespace _EABL.Scripts.Core.Managers
                 EABLDebug.Log("[CoreManager] Destroying old CoreManagers");
                 UnityEngine.Object.Destroy(existingCore);
             }
-
             EABLDebug.Log("[CoreManager] Init Managers");
 
-            var go = new GameObject("CoreManagers");
-            UnityEngine.Object.DontDestroyOnLoad(go);
-
-            go.AddComponent<EABLMonoManagerObject>();
-
             EventManager = new EABLEventManager();
-            SpawnManager = go.AddComponent<EABLSpawnManager>();
+            SpawnManager = new EABLSpawnManager();
             SpawnManager.Init();
-            SoundManager = go.AddComponent<EABLSoundManager>();
-            GameStateManager = go.AddComponent<EABLGameStateManager>();
+            SoundManager = new EABLSoundManager();
+            SoundManager.Init();
+            GameStateManager = new EABLGameStateManager();
+            GameStateManager.Init(null);
 
             onComplete?.Invoke();
         }

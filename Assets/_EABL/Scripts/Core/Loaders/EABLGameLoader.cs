@@ -3,6 +3,7 @@ using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Core.Managers;
 using EABL.Core;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -15,6 +16,8 @@ namespace _EABL.Scripts.Core.Loaders
 
         private void Start()
         {
+            TryCreateEventSystem();
+            
             EABLCoreManager coreManager = new();
     
             coreManager.LoadManagers(() =>
@@ -23,7 +26,23 @@ namespace _EABL.Scripts.Core.Loaders
                 StartCoroutine(LoadWithDelay());
             });
         }
-        
+        private void TryCreateEventSystem()
+        {
+            if (FindObjectOfType<EventSystem>() != null)
+                return;
+
+            var prefab = Resources.Load<GameObject>("EventSystem");
+            if (prefab == null)
+            {
+                Debug.LogError("EventSystem prefab not found in Resources/UI/EventSystem");
+                return;
+            }
+
+            GameObject es = Instantiate(prefab);
+            es.name = "GlobalEventSystem"; 
+            DontDestroyOnLoad(es);
+            es.SetActive(true); 
+        }
         private IEnumerator LoadWithDelay()
         {
             yield return null; 

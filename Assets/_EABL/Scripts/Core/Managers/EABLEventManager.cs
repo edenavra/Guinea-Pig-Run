@@ -45,7 +45,6 @@ namespace EABL.Core
     public enum EABLEventName
     {
         None,
-        OnDamageAction,
         OnPlayerDeath,
         OnBossDeath,
         OnGameReset,
