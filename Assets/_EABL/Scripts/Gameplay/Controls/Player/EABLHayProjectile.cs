@@ -9,7 +9,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
     {
         protected override void OnTriggerEnter2D(Collider2D collision)
         {
-            //if (collision.TryGetComponent(out BossEnemy enemy))
             if(collision.CompareTag("Enemy"))
             {
                 if(collision.TryGetComponent(out EABLEnemyHitBox enemy))
@@ -26,10 +25,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                     ReturnToPool();
                 }
             }
-            /*else
-            {
-                ReturnToPool();
-            }*/
         }
     }
 }

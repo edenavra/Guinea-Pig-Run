@@ -1,48 +1,48 @@
 using _EABL.Scripts.Core.BaseMono;
 using UnityEngine;
 
-namespace _EABL.Scripts.Core.Audio
+namespace _EABL.Scripts.Gameplay.Controls.Sounds
 {
     [RequireComponent(typeof(AudioSource))]
     public class AudioSourceWrapper : EABLBaseMono
     {
-        private AudioSource audioSource;
-        private bool isPlaying;
+        private AudioSource _audioSource;
+        private bool _isPlaying;
 
         private void Awake()
         {
-            audioSource = GetComponent<AudioSource>();
+            _audioSource = GetComponent<AudioSource>();
         }
 
         private void Update()
         {
-            if (isPlaying && !audioSource.isPlaying && !audioSource.loop)
+            if (_isPlaying && !_audioSource.isPlaying && !_audioSource.loop)
             {
-                isPlaying = false;
+                _isPlaying = false;
                 Manager.SoundManager.ReturnSound(this);
             }
         }
 
         public void Play(AudioClip clip, float volume, bool loop)
         {
-            audioSource.clip = clip;
-            audioSource.volume = volume;
-            audioSource.loop = loop;
-            audioSource.Play();
-            isPlaying = true;
+            _audioSource.clip = clip;
+            _audioSource.volume = volume;
+            _audioSource.loop = loop;
+            _audioSource.Play();
+            _isPlaying = true;
         }
 
         public void Reset()
         {
-            if(audioSource == null)
+            if(_audioSource == null)
                 return;
-            if (audioSource.isPlaying)
-                audioSource.Stop();
+            if (_audioSource.isPlaying)
+                _audioSource.Stop();
 
-            audioSource.clip = null;
-            audioSource.volume = 1f;
-            audioSource.loop = false;
-            isPlaying = false;
+            _audioSource.clip = null;
+            _audioSource.volume = 1f;
+            _audioSource.loop = false;
+            _isPlaying = false;
         }
     }
 }

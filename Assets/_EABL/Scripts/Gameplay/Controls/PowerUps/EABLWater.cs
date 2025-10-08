@@ -9,12 +9,19 @@ namespace _EABL.Scripts.Gameplay.Controls.PowerUps
     {
         [SerializeField] private float boostFactor = 1.5f; 
         [SerializeField] private float boostDuration = 3f; 
+        private VisualEffect _effect;
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private void Awake()
         {
-            if (collision.CompareTag("Player") && collision.TryGetComponent(out EABLPlayer player))
+            _effect = GetComponentInChildren<VisualEffect>();
+        }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!other.CompareTag("Player")) return;
+
+            if (other.TryGetComponent(out EABLPlayer player))
             {
-                GetComponentInChildren<VisualEffect>().SendEvent("OnPlay");
+                _effect?.SendEvent("OnPlay");
                 player.BoostSpeed(boostFactor, boostDuration);
             }
         }

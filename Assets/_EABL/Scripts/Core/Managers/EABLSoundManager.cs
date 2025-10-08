@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using _EABL.Scripts.Core.Audio;
 using _EABL.Scripts.Gameplay.Controls.Sounds;
 using EABL.Core;
 using UnityEngine;
@@ -58,7 +57,7 @@ namespace _EABL.Scripts.Core.Managers
                 return;
             }
 
-            var wrapper =  EABLCoreManager.Instance.SpawnManager.GenericPool.Get<_EABL.Scripts.Core.Audio.AudioSourceWrapper>("AudioSourceWrapper");
+            var wrapper =  EABLCoreManager.Instance.SpawnManager.GenericPool.Get<AudioSourceWrapper>("AudioSourceWrapper");
             if (wrapper == null)
             {
                 EABLDebug.LogError("[SoundManager] Failed to get AudioSourceWrapper from pool!");

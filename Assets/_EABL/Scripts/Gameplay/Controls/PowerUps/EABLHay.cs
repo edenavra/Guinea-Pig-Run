@@ -7,43 +7,51 @@ namespace _EABL.Scripts.Gameplay.Controls.PowerUps
 {
     public class EABLHay : EABLBaseMono
     {
-        public float hayCooldown = 0.2f; 
-        private float hayTimer = 0f;
-        private bool playerInside = false;
-        private EABLPlayerGun player;
+        [SerializeField] private float hayCooldown = 0.2f; 
+        
+        private float _hayTimer = 0f;
+        private bool _playerInside = false;
+        private EABLPlayerGun _playerGun;
+        private VisualEffect _effect;
+        
+        private void Awake()
+        {
+            _effect = GetComponentInChildren<VisualEffect>();
+        }
         private void Update()
         {
-            if (playerInside && player != null)
+            if (_playerInside && _playerGun != null)
             {
-                hayTimer += Time.deltaTime;
+                _hayTimer += Time.deltaTime;
 
-                if (hayTimer >= hayCooldown)
+                if (_hayTimer >= hayCooldown)
                 {
-                    player.AddHay(1);
-                    hayTimer = 0f;
+                    _playerGun.AddHay(1);
+                    _hayTimer = 0f;
                 }
             }
         }
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            if (collision.CompareTag("Player") && collision.TryGetComponent(out EABLPlayerGun p))
+            if (!other.CompareTag("Player")) return;
+
+            if (other.TryGetComponent(out EABLPlayerGun gun))
             {
-                GetComponentInChildren<VisualEffect>().SendEvent("OnPlay");
-                player = p;
-                playerInside = true;
-                hayTimer = 0f;
+                _effect?.SendEvent("OnPlay");
+                _playerGun = gun;
+                _playerInside = true;
+                _hayTimer = 0f;
             }
         }
 
-        private void OnTriggerExit2D(Collider2D collision)
+        private void OnTriggerExit2D(Collider2D other)
         {
-            if (collision.CompareTag("Player"))
-            {
-                playerInside = false;
-                player = null;
-                hayTimer = 0f;
-            }
+            if (!other.CompareTag("Player")) return;
+
+            _playerInside = false;
+            _playerGun = null;
+            _hayTimer = 0f;
         }
     }
     

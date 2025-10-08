@@ -1,16 +1,14 @@
 using System;
-using _EABL.Scripts.Gameplay.Controls.Boss;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    public class EABLBossPhaseOne : EABLBaseBossPhase, IEABLBossPhase
+    public class EABLBossPhaseOne : EABLBaseBossPhase
     {
-        public EABLBossPhaseOne(Action stopMoving, Action shootCarrot) : base(1f)
+        public EABLBossPhaseOne(Action stopMoving, Action shootCarrot)
+            : base("Phase 1", 1f, loopActions: true)
         {
-            actions.Add(stopMoving);
-            actions.Add(shootCarrot);
+            orderedActions.Add(stopMoving);
+            orderedActions.Add(shootCarrot);
         }
-
-        public void Tick(float deltaTime) => TryDoAction(deltaTime);
     }
 }

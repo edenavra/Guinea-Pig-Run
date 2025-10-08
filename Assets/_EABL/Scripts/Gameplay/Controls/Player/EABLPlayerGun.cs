@@ -1,5 +1,4 @@
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
-using _EABL.Scripts.Gameplay.Providers;
 using EABL.Core;
 using UnityEngine;
 
@@ -10,6 +9,10 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         private EABLPlayer _player;
         [SerializeField] private int hayAmmo = 10;
 
+        public void Init(EABLPlayer player)
+        {
+            _player = player;
+        }
         public void AddHay(int amount)
         {
             hayAmmo += amount;
@@ -25,22 +28,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         protected override Transform GetTarget()
         {
             var enemy = Manager.SpawnManager.EnemyProvider.GetNearestEnemy(transform.position);
-            //var enemy = _provider.GetNearestEnemy(transform.position);
             if (enemy != null)
             {
                 return enemy;
-            }
-            else
-            {
-                EABLDebug.LogWarning($"{name}: No enemy found to shoot at.");
-            }
-
+            } 
+            
+            EABLDebug.LogWarning($"{name}: No enemy found to shoot at.");
             return null;
-        }
-
-        public void Init(EABLPlayer player)
-        {
-            _player = player;
         }
     }
 }

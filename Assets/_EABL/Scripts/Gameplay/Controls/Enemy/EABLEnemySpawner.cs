@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using _EABL.Scripts.Core.BaseMono;
 using UnityEngine;
 using EABL.Core;
-using _EABL.Scripts.Core.Managers;
-using NUnit.Framework;
-using Unity.VisualScripting;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
@@ -35,14 +32,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 StartSpawning();
             }
         }
-
-        public void StartSpawning()
-        {
-            if (_spawnRoutine == null)
-            {
-                _spawnRoutine = StartCoroutine(SpawnLoop());
-            }
-        }
         
         public void Configure(string poolKey, Transform point, int count, float interval)
         {
@@ -50,6 +39,14 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             spawnPoint = point;
             spawnCount = count;
             spawnInterval = interval;
+        }
+        
+        public void StartSpawning()
+        {
+            if (_spawnRoutine == null)
+            {
+                _spawnRoutine = StartCoroutine(SpawnLoop());
+            }
         }
 
         public void StopSpawning()
@@ -75,7 +72,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         {
             if (spawnPoint == null)
             {
-                Debug.LogWarning("Spawner has no spawnPoint!");
+                EABLDebug.LogWarning("Spawner has no spawnPoint!");
                 return;
             }
 

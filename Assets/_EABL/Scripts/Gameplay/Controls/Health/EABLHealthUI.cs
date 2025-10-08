@@ -1,9 +1,6 @@
 using System.Collections;
 using _EABL.Scripts.Core.BaseMono;
-using _EABL.Scripts.Gameplay.Controls.Enemy;
-using _EABL.Scripts.Gameplay.Controls.Player;
 using EABL.Core;
-//using AYellowpaper;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,13 +21,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
                 EABLDebug.LogError("EABLHealthUI couldn't find a health handler in parent.");
                 yield break;
             }
+            
+            _health = healthHandler.GetHealth();
 
             if (hpSlider == null)
             {
                 hpSlider = GetComponentInChildren<Slider>();
             }
-            
-            _health = healthHandler.GetHealth();
             
             _health.OnDamageAction += UpdateUI;
             _health.OnHealAction += UpdateUI;

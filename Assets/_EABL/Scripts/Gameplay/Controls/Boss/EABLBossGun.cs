@@ -1,11 +1,10 @@
-using _EABL.Scripts.Gameplay.Controls.Boss;
 using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Controls.Player;
 using UnityEngine;
 
-namespace _EABL.Scripts.Gameplay.Controls.Enemy
+namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    public class EABLEnemyGun : EABLBaseGun
+    public class EABLBossGun : EABLBaseGun
     {
         [SerializeField] private Transform playerTarget;
         

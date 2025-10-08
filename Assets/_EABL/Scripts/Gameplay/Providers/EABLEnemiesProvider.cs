@@ -13,24 +13,15 @@ namespace _EABL.Scripts.Gameplay.Providers
         {
             Manager.SpawnManager.EnemyProvider = this;
         }
-        
-        public Transform GetRandomEnemy()
-        {
-            if (_enemies == null || _enemies.Count == 0)
-            {
-                return null;
-            }
-            return _enemies[Random.Range(0, _enemies.Count)];
-        }
 
         public Transform GetNearestEnemy(Vector3 position)
         {
+            CleanNullEnemies();
             if (_enemies == null || _enemies.Count == 0)
             {
                 return null;
             }
-            //TODO: add action on death
-            _enemies = _enemies.Where(enemy => enemy != null).ToList();
+            //_enemies = _enemies.Where(enemy => enemy != null).ToList();
             return _enemies
                 .OrderBy(enemy => Vector3.Distance(position, enemy.position))
                 .FirstOrDefault();
@@ -64,6 +55,11 @@ namespace _EABL.Scripts.Gameplay.Providers
         public void ClearAll()
         {
             _enemies.Clear();
+        }
+        
+        private void CleanNullEnemies()
+        {
+            _enemies.RemoveAll(enemy => enemy == null);
         }
     }
 }

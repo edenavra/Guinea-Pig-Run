@@ -1,18 +1,13 @@
-using System.Collections;
-using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Gameplay.Controls.Health;
 using EABL.Core;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace _EABL.Scripts.Gameplay.Controls.Player
 {
     public class EABLPlayerHitBox : EABLHealthHandlerBase
     {
-        private static readonly int IsHitLocked = Animator.StringToHash("IsHitLocked");
-
         [Header("Settings")]
-        private int _initialHealth = 100;
+        private readonly int _initialHealth = 100;
         
         [Header("Animator")]
         [SerializeField] private Animator animator;
@@ -23,39 +18,32 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         [SerializeField] private LayerMask allowedSourceLayers;
         [SerializeField] private string[] allowedSourceTags;
         
+        private static readonly int IsHitLocked = Animator.StringToHash("IsHitLocked");
+
         private int _hitHash;
         private int _facingHash;
         private EABLPlayer _player;
         
-        
         protected override void Awake()
         {
             base.Awake();
-            if (!animator)
-            {
-                animator = GetComponentInParent<Animator>();
-                if (!animator)
-                    animator = GetComponent<Animator>();
-            }
-
-            if (!animator)
-            {
-                EABLDebug.LogWarning("EABLPlayerHitBox: Animator not found. Hit animation won't play.");
-                return;
-            }
-            
+            animator ??= GetComponentInParent<Animator>() ?? GetComponent<Animator>();
             _player = GetComponentInParent<EABLPlayer>();
+
             _hitHash = Animator.StringToHash(hitTrigger);
             _facingHash = Animator.StringToHash(facingParam);
+
+            if (animator == null)
+                EABLDebug.LogWarning("EABLPlayerHitBox: Animator not found. Hit animation won't play.");
         }
         
         protected override void InitializeHealth()
         {
-            health.InitializeHealth(_initialHealth);
+            Health.InitializeHealth(_initialHealth);
             _hitHash = Animator.StringToHash(hitTrigger);
             _facingHash = Animator.StringToHash(facingParam);
     
-            health.OnDamageAction += (amount, currentHp) =>
+            Health.OnDamageAction += (amount, currentHp) =>
             {
                 if (amount > 0f)
                 {
@@ -65,7 +53,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                 }
             };
 
-            health.OnDeathAction += () =>
+            Health.OnDeathAction += () =>
             {
                 Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
                 EABLDebug.Log("Player is dead");
@@ -76,12 +64,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         {
             if (!animator) return;
             
-            if (_player != null)
-            {
-                //_player.LockMovementForHit(true);
-            }
-            
-            animator.SetBool("IsHitLocked", true);
+            animator.SetBool(IsHitLocked, true);
             
             if (_facingHash != -1 && HasParameter(animator, _facingHash))
             {
@@ -100,7 +83,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             if (_player != null)
             {
                _player.ForceShowCurrentModel();
-               //_player.LockMovementForHit(false);
             }
         }
         private bool HasParameter(Animator anim, int hash)
@@ -111,11 +93,6 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                     return true;
             }
             return false;
-        }
-        
-        public void ResetHealth()
-        {
-            health.InitializeHealth(_initialHealth);
         }
     }
 }

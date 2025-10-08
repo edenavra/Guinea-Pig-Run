@@ -1,17 +1,15 @@
 using System;
-using _EABL.Scripts.Gameplay.Controls.Boss;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    public class EABLBossPhaseTwo: EABLBaseBossPhase, IEABLBossPhase
+    public class EABLBossPhaseTwo : EABLBaseBossPhase
     {
-        public EABLBossPhaseTwo(Action walkToBarn, Action openBarn, Action spawnAnimals) : base(1f)
+        public EABLBossPhaseTwo(Action walkToBarn, Action openBarn, Action spawnAnimals)
+            : base("Phase 2", 1f, loopActions: false) 
         {
-            actions.Add(walkToBarn);
-            actions.Add(openBarn);
-            actions.Add(spawnAnimals);
+            orderedActions.Add(walkToBarn);
+            orderedActions.Add(openBarn);
+            orderedActions.Add(spawnAnimals);
         }
-
-    public void Tick(float deltaTime) => TryDoAction(deltaTime);
     }
 }

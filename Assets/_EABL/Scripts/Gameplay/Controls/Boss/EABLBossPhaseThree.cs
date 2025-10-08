@@ -1,16 +1,14 @@
 using System;
-using _EABL.Scripts.Gameplay.Controls.Boss;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    public class EABLBossPhaseThree : EABLBaseBossPhase, IEABLBossPhase
+    public class EABLBossPhaseThree : EABLBaseBossPhase
     {
-        public EABLBossPhaseThree(Action stopSpawnLoop, Action followPlayer) : base(0.5f)
+        public EABLBossPhaseThree(Action stopSpawnLoop, Action followPlayer)
+            : base("Phase 3", 0.5f, loopActions: true)
         {
-            actions.Add(stopSpawnLoop);
-            actions.Add(followPlayer);
+            orderedActions.Add(stopSpawnLoop);
+            orderedActions.Add(followPlayer);
         }
-
-        public void Tick(float deltaTime) => TryDoAction(deltaTime);
     }
 }

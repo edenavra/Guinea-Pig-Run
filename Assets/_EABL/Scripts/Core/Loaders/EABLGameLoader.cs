@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using _EABL.Scripts.Core.BaseMono;
 using _EABL.Scripts.Core.Managers;
@@ -26,6 +27,7 @@ namespace _EABL.Scripts.Core.Loaders
                 StartCoroutine(LoadWithDelay());
             });
         }
+        [Obsolete("Obsolete")]
         private void TryCreateEventSystem()
         {
             if (FindObjectOfType<EventSystem>() != null)

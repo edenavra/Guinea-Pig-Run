@@ -18,14 +18,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         [SerializeField] private string facingParam = "Facing"; // int: 0=front, 1=back, 2=side
 
         private int _speedHash, _facingHash;
-        private int currentFacing = 0;
-        private float _lastFireTime;
+        private int _currentFacing = 0;
         private float _boostEndTime = 0f;
+        
         private Vector3 _direction;
         private EABLPlayerGun _gun;
-        public Vector2 Direction2D => new Vector2(_direction.x, _direction.y);
-        public float CurrentSpeed => speed;
-        public float BaseSpeed => _baseSpeed;
         public bool IsStatic => _direction == Vector3.zero;
         public bool IsHitLocked { get; private set; } = false;
         private void Start()
@@ -41,29 +38,30 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             }
 
             // Gun setup
-            if (_gun == null)
-            {
-                _gun = GetComponentInChildren<EABLPlayerGun>();
+            _gun = GetComponentInChildren<EABLPlayerGun>();
+            if (_gun != null)
                 _gun.Init(this);
-            }
             else
-            {
                 EABLDebug.LogError("Player is missing gun!");
-            }
-
+            
             _baseSpeed = speed;
         }
 
         public void Update()
         {
-            if (_boostEndTime > 0 && Time.time > _boostEndTime)
+            HandleSpeedBoost();
+            CheckInput();
+            HandleAnimation();  
+        }
+        
+        private void HandleSpeedBoost()
+        {
+            if (_boostEndTime > 0f && Time.time > _boostEndTime)
             {
                 speed = _baseSpeed;
                 _boostEndTime = 0f;
+                
             }
-
-            CheckInput();
-            HandleAnimation();  
         }
 
         private void CheckInput()
@@ -98,7 +96,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
                 newFacing = _direction.y > 0 ? 1 : 0;
             }
 
-            if (newFacing != currentFacing)
+            if (newFacing != _currentFacing)
             {
                 SetFacing(newFacing);
             }
@@ -108,7 +106,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         {
             animator.SetInteger(_facingHash, facing);
             ShowOnlyModel(facing);
-            currentFacing = facing;
+            _currentFacing = facing;
         }
         
         private void FlipSideModel(float dirX)
@@ -132,26 +130,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         }
         public void ForceShowCurrentModel()
         {
-            ShowOnlyModel(currentFacing);
+            ShowOnlyModel(_currentFacing);
         }
-
-        /*private void CheckShooting()
-        {
-            _timer += Time.deltaTime;
-            if (IsStatic && _timer >= _fireRate)
-            {
-                gun.Fire();
-                _timer = 0;
-                //_lastFireTime = Time.time;
-            }
-        }*/
-
-        /*private void Shoot()
-        {
-            GameObject bullet = _projectilePool.GetBullet();
-            bullet.transform.position = _firePoint.position;
-            bullet.transform.rotation = _firePoint.rotation;
-            bullet.GetComponent<Rigidbody2D>().linearVelocity = _firePoint.up * 10f;
-        }*/
     }
 }

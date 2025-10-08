@@ -1,9 +1,6 @@
 using _EABL.Scripts.Core.BaseMono;
-using _EABL.Scripts.Gameplay.Controls.GunAndProjectiles;
 using _EABL.Scripts.Gameplay.Controls.Player;
-using _EABL.Scripts.Gameplay.Providers;
 using EABL.Core;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
@@ -125,40 +122,26 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if (_state != AnimalState.Aggressive)
-                return;
+            if (_state != AnimalState.Aggressive) return;
 
-            GameObject other = collision.gameObject;
-
-            if (other.CompareTag("Player"))
-            {
-                HandlePlayerCollision(other);
-            }
-            else 
-            {
+            if (collision.gameObject.CompareTag("Player"))
+                collision.gameObject.GetComponent<EABLPlayerHitBox>()?.TakeDamage(damageToPlayer);
+            else
                 ChangeDirectionOnWallHit();
-                UpdateVisuals(); 
-            }
-        }
-
-        private void HandlePlayerCollision(GameObject playerObject)
-        {
-            var player = playerObject.GetComponent<EABLPlayerHitBox>();
-            player?.TakeDamage(damageToPlayer);
         }
 
         private void ChangeDirectionOnWallHit()
         {
             Vector2 newDir = -_moveDirection;
             var player = FindAnyObjectByType<EABLPlayerHitBox>();
+
             if (player != null)
             {
                 Vector2 toPlayer = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
-                float angleToPlayer = Vector2.SignedAngle(newDir, toPlayer);
-                float steerAngle = Mathf.Clamp(angleToPlayer, -10f, 10f);
-                float finalAngle = Vector2.SignedAngle(Vector2.right, newDir) + steerAngle;
-                float finalAngleRad = finalAngle * Mathf.Deg2Rad;
-                newDir = new Vector2(Mathf.Cos(finalAngleRad), Mathf.Sin(finalAngleRad)).normalized;
+                float steer = Mathf.Clamp(Vector2.SignedAngle(newDir, toPlayer), -10f, 10f);
+                float angle = Vector2.SignedAngle(Vector2.right, newDir) + steer;
+                float angleRad = angle * Mathf.Deg2Rad;
+                newDir = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
             }
 
             _moveDirection = newDir;
@@ -166,23 +149,13 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (_state != AnimalState.Aggressive)
-                return;
+            if (_state != AnimalState.Aggressive) return;
 
             if (other.CompareTag("HayProjectile"))
             {
-                HandleProjectileHit(other);
-                UpdateVisuals();
-            }
-        }
-
-        private void HandleProjectileHit(Collider2D other)
-        {
-            var proj = other.GetComponent<EABLHayProjectile>();
-            if (proj != null && proj.Direction.sqrMagnitude > 0.01f)
-            {
-                Vector2 bulletDir = proj.Direction.normalized;
-                _moveDirection = Vector2.Perpendicular(bulletDir).normalized;
+                var proj = other.GetComponent<EABLHayProjectile>();
+                if (proj != null && proj.Direction.sqrMagnitude > 0.01f)
+                    _moveDirection = Vector2.Perpendicular(proj.Direction.normalized);
             }
         }
 
@@ -196,14 +169,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         
         public void ResetEnemy()
         {
-            var hitBox = GetComponent<EABLEnemyHitBox>();
-            hitBox?.ResetHealth();
-            
+            GetComponent<EABLEnemyHitBox>()?.ResetHealth();
             transform.position = Manager.SpawnManager.CurrentLevelConfig.ostrichSpawnPoint;
-            
-            if (Manager.SpawnManager.EnemyProvider != null)
-                Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
-
+            Manager.SpawnManager.EnemyProvider?.RemoveEnemy(transform);
             Manager.SpawnManager.GenericPool.Return("AnimalEnemy", this);
         }
 

@@ -1,28 +1,26 @@
 using _EABL.Scripts.Core.BaseMono;
 using EABL.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
     public abstract class EABLBaseGun : EABLBaseMono
     {
         [SerializeField] protected EABLProjectileType projectileType;
-        //[SerializeField] protected EABLProjectilePool pool;
         [SerializeField] protected float fireRate = 1f;
         
-        private float _timer;
+        private float _fireTimer;
 
-        protected virtual void Update()
+        protected virtual void Update() 
         {
-            _timer += Time.deltaTime;
-            if (_timer >= fireRate && CanShoot())
+            _fireTimer += Time.deltaTime;
+            if (_fireTimer >= fireRate && CanShoot())
             {
                 var target = GetTarget();
                 if (target != null)
                 {
                     Fire(target);
-                    _timer = 0;
+                    _fireTimer = 0;
                 }
             }
         }
@@ -34,9 +32,12 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
                 EABLDebug.LogWarning($"{name}: Tried to fire but target is null.");
                 return;
             }
-            //var bullet = pool.GetBullet(projectileType);
             var bullet = Manager.SpawnManager.GenericPool.Get<EABLBaseProjectile>(projectileType + "Projectile");
-            if (bullet == null) return;
+            if (bullet == null)
+            {
+                EABLDebug.LogWarning($"{name}: Failed to spawn projectile of type {projectileType}");
+                return;
+            }
 
             bullet.transform.position = transform.position;
             bullet.Setup(projectileType);
@@ -45,8 +46,6 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         }
         
         protected virtual void OnAfterFire() { }
-
-        
         protected abstract bool CanShoot();
         protected abstract Transform GetTarget();
         

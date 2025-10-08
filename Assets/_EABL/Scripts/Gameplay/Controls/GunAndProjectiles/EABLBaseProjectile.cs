@@ -2,6 +2,7 @@ using System.Collections;
 using _EABL.Scripts.Core.BaseMono;
 using EABL.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
@@ -12,11 +13,10 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         
         private Transform _target;
         private Coroutine _flyRoutine;
-        public EABLProjectileType _projectileType;
         private string _poolKey;
         
         public Vector2 Direction { get; private set; }
-        
+        public EABLProjectileType ProjectileType { get; private set; }
         protected virtual void OnEnable()
         {
             Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
@@ -29,21 +29,26 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 
         public void Setup(EABLProjectileType projectileType)
         {
-            _projectileType = projectileType;
-            _poolKey = projectileType+"Projectile";
-            //_pool = pool;
+            ProjectileType = projectileType;
+            _poolKey = $"{projectileType}Projectile";
         }
 
         public void FlyTowardsEnemy(Transform target)
         {
+            if (target == null)
+            {
+                EABLDebug.LogWarning($"{name}: Cannot fly, target is null.");
+                return;
+            }
+            
             _target = target;
-            Initialize();
+            SetInitialDirection();
 
             _flyRoutine = StartCoroutine(FlyCoroutine());
             Invoke(nameof(ReturnToPool), lifeTime);
         }
 
-        private void Initialize()
+        private void SetInitialDirection()
         {
             Vector2 dir = (_target.position - transform.position).normalized;
             Direction = dir;
@@ -55,11 +60,11 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
             while (_target != null)
             {
                 yield return null;
-                MoveStepTowardsTarget();
+                MoveStep();
             }
         }
 
-        private void MoveStepTowardsTarget()
+        private void MoveStep()
         {
             transform.position += transform.up * speed * Time.deltaTime;
         }
