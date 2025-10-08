@@ -18,6 +18,7 @@ namespace _EABL.Scripts.Core.Loaders
         private void Start()
         {
             TryCreateEventSystem();
+            EnsureGlobalAudioListener();
             
             EABLCoreManager coreManager = new EABLCoreManager();
     
@@ -43,6 +44,24 @@ namespace _EABL.Scripts.Core.Loaders
             es.name = "GlobalEventSystem"; 
             DontDestroyOnLoad(es);
             es.SetActive(true); 
+        }
+        
+        private void EnsureGlobalAudioListener()
+        {
+            if (FindFirstObjectByType<AudioListener>() != null)
+                return;
+
+            var prefab = Resources.Load<GameObject>("GlobalAudio");
+            if (prefab == null)
+            {
+                Debug.LogError("GlobalAudio prefab not found in Resources/System/");
+                return;
+            }
+
+            GameObject ga = Instantiate(prefab);
+            ga.name = "GlobalAudio";
+            DontDestroyOnLoad(ga);
+            ga.SetActive(true);
         }
         
         private IEnumerator LoadNextSceneAsync()
