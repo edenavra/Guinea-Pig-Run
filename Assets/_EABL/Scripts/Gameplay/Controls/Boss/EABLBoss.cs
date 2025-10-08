@@ -241,7 +241,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             }
             else
             {
-                newFacing = direction.y >= 0 ? 1 : 0; // 1=back, 0=front
+                newFacing = direction.y >= 0 ? 0 : 1; // 1=back, 0=front
             }
 
             if (newFacing != _facing)
