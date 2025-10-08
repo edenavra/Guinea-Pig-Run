@@ -53,7 +53,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             _aiPath = GetComponent<AIPath>();
             _destinationSetter = GetComponent<AIDestinationSetter>();
             Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
-            
+            _lastPosition = _transform.position;
             if (_aiPath != null) _aiPath.canMove = false;
             if (_destinationSetter != null) _destinationSetter.enabled = false;
 
@@ -226,6 +226,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         private void UpdateAnimation(Vector2 direction)
         {
             if (_animator == null) return;
+            
+            if(_currentPhaseNumber == 1)
+            {
+                _facing = 0;
+            }
 
             float speed = direction.magnitude;
             _animator.SetFloat(Speed, speed);
@@ -241,9 +246,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             }
             else
             {
-                newFacing = direction.y >= 0 ? 0 : 1; // 1=back, 0=front
+                newFacing = direction.y > 0 ? 1 : 0; // 1=back, 0=front
             }
-
+            
             if (newFacing != _facing)
             {
                 _animator.SetInteger(Facing, newFacing);
