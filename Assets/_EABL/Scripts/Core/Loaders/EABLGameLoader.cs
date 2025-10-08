@@ -19,18 +19,17 @@ namespace _EABL.Scripts.Core.Loaders
         {
             TryCreateEventSystem();
             
-            EABLCoreManager coreManager = new();
+            EABLCoreManager coreManager = new EABLCoreManager();
     
             coreManager.LoadManagers(() =>
             {
                 EABLDebug.Log("Managers loaded. Continue to gameplay.");
-                StartCoroutine(LoadWithDelay());
+                StartCoroutine(LoadNextSceneAsync());
             });
         }
-        [Obsolete("Obsolete")]
         private void TryCreateEventSystem()
         {
-            if (FindObjectOfType<EventSystem>() != null)
+            if (FindFirstObjectByType<EventSystem>() != null)
                 return;
 
             var prefab = Resources.Load<GameObject>("EventSystem");
@@ -45,50 +44,50 @@ namespace _EABL.Scripts.Core.Loaders
             DontDestroyOnLoad(es);
             es.SetActive(true); 
         }
-        private IEnumerator LoadWithDelay()
-        {
-            yield return null; 
-            yield return StartCoroutine(LoadNextSceneAsync());
-        }
+        
         private IEnumerator LoadNextSceneAsync()
         {
-            string gameSceneName = SceneUtility.GetScenePathByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1);
-            gameSceneName = System.IO.Path.GetFileNameWithoutExtension(gameSceneName);
-
+            yield return null;
+            
+            string gameScenePath = SceneUtility.GetScenePathByBuildIndex(SceneManager.GetActiveScene().buildIndex + 1);
+            string gameSceneName = System.IO.Path.GetFileNameWithoutExtension(gameScenePath);
+            
             var operation = SceneManager.LoadSceneAsync(gameSceneName, LoadSceneMode.Additive);
             operation.allowSceneActivation = false;
             
-            float targetProgress = 0f;
+            yield return UpdateLoadingBarUntil(operation, 0.9f);
 
-            while (operation.progress < 0.9f)
+            if (loadingBar != null)
             {
-                targetProgress = Mathf.Clamp01(operation.progress / 0.9f);
-
-                if (loadingBar != null)
-                    loadingBar.value = Mathf.MoveTowards(loadingBar.value, targetProgress, fillSpeed * Time.deltaTime);
-
-                yield return null;
-            }
-            
-            targetProgress = 1f;
-            while (loadingBar != null && loadingBar.value < 0.99f)
-            {
-                loadingBar.value = Mathf.MoveTowards(loadingBar.value, targetProgress, fillSpeed * Time.deltaTime);
-                yield return null;
+                while (loadingBar.value < 0.99f)
+                {
+                    loadingBar.value = Mathf.MoveTowards(loadingBar.value, 1f, fillSpeed * Time.deltaTime);
+                    yield return null;
+                }
             }
 
             operation.allowSceneActivation = true;
             yield return new WaitUntil(() => operation.isDone);
 
-            var gameScene = SceneManager.GetSceneByName(gameSceneName);
-            SceneManager.SetActiveScene(gameScene);
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(gameSceneName));
 
             var config = Resources.Load<LevelConfig>("LevelConfig1");
-            Manager.SpawnManager.SpawnInitialLevel(config, gameScene, true);
+            Manager.SpawnManager.SpawnInitialLevel(config, SceneManager.GetSceneByName(gameSceneName), true);
 
             SceneManager.UnloadSceneAsync("Loading");
         }
+        
+        private IEnumerator UpdateLoadingBarUntil(AsyncOperation operation, float maxProgress)
+        {
+            while (operation.progress < maxProgress)
+            {
+                float target = Mathf.Clamp01(operation.progress / maxProgress);
 
+                if (loadingBar != null)
+                    loadingBar.value = Mathf.MoveTowards(loadingBar.value, target, fillSpeed * Time.deltaTime);
 
+                yield return null;
+            }
+        }
     }
 }
