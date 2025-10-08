@@ -4,13 +4,13 @@ using UnityEngine;
 namespace _EABL.Scripts.Gameplay.Controls.Sounds
 {
     [CreateAssetMenu(fileName = "AudioSettings", menuName = "Configs/AudioSettings")]
-    public class AudioSettings : ScriptableObject
+    public class EABLAudioSettings : ScriptableObject
     {
-        public AudioConfig[] audioConfigs;
+        public EABLAudioConfig[] audioConfigs;
     }
 
     [Serializable]
-    public class AudioConfig
+    public class EABLAudioConfig
     {
         public string name;
         public AudioClip clip;

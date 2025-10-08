@@ -4,7 +4,7 @@ using UnityEngine;
 namespace _EABL.Scripts.Gameplay.Controls.Sounds
 {
     [RequireComponent(typeof(AudioSource))]
-    public class AudioSourceWrapper : EABLBaseMono
+    public class EABLAudioSourceWrapper : EABLBaseMono
     {
         private AudioSource _audioSource;
         private bool _isPlaying;

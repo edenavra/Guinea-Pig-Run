@@ -2,28 +2,27 @@ using System.Collections.Generic;
 using _EABL.Scripts.Gameplay.Controls.Sounds;
 using EABL.Core;
 using UnityEngine;
-using AudioSettings = _EABL.Scripts.Gameplay.Controls.Sounds.AudioSettings;
 
 namespace _EABL.Scripts.Core.Managers
 {
     public class EABLSoundManager
     {
-        private AudioSettings _settings;
-        private readonly List<AudioSourceWrapper> _activeWrappers = new();
-        private Dictionary<string, AudioConfig> _configs;
+        private EABLAudioSettings _settings;
+        private readonly List<EABLAudioSourceWrapper> _activeWrappers = new();
+        private Dictionary<string, EABLAudioConfig> _configs;
 
         public void Init()
         {
             if (_settings == null)
             {
-                _settings = Resources.Load<AudioSettings>("AudioSettings");
+                _settings = Resources.Load<EABLAudioSettings>("AudioSettings");
                 if (_settings == null)
                 {
                     EABLDebug.LogError("[SoundManager] AudioSettings is missing and not found in Resources/Audio/AudioSettings_Global");
                     return;
                 }
             }
-            _configs = new Dictionary<string, AudioConfig>();
+            _configs = new Dictionary<string, EABLAudioConfig>();
             if (_settings != null && _settings.audioConfigs != null)
             {
                 foreach (var raw in _settings.audioConfigs)
@@ -57,7 +56,7 @@ namespace _EABL.Scripts.Core.Managers
                 return;
             }
 
-            var wrapper =  EABLCoreManager.Instance.SpawnManager.GenericPool.Get<AudioSourceWrapper>("AudioSourceWrapper");
+            var wrapper =  EABLCoreManager.Instance.SpawnManager.GenericPool.Get<EABLAudioSourceWrapper>("AudioSourceWrapper");
             if (wrapper == null)
             {
                 EABLDebug.LogError("[SoundManager] Failed to get AudioSourceWrapper from pool!");
@@ -78,7 +77,7 @@ namespace _EABL.Scripts.Core.Managers
                 _activeWrappers.Add(wrapper);
         }
 
-        public void ReturnSound(AudioSourceWrapper wrapper)
+        public void ReturnSound(EABLAudioSourceWrapper wrapper)
         {
             if (wrapper == null) return;
 
