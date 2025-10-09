@@ -5,40 +5,42 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Health
 {
+    // Manages health values, damage, healing, and events.
     public class EABLHealth
     {
-        public Action<float, float> OnDamageAction; 
+        public Action<float, float> OnDamageAction;
         public Action<float, float> OnHealAction;
         public Action OnDeathAction;
         public Action OnHealthInitialized;
-            
+
         private float _maxHealth = 100;
         private float _currentHealth = 100;
-        
-        
+
         private readonly Dictionary<float, List<EABLHealthAction>> _onHpReached = new();
-        
+
+        // Sets starting health and triggers initialization event.
         public void InitializeHealth(int i)
         {
             _currentHealth = _maxHealth = i;
             OnHealthInitialized?.Invoke();
         }
-        
+
+        // Reduces HP and triggers damage or death events.
         public void ReduceLife(float amount)
         {
             if (_currentHealth <= 0f) return;
-            
+
             _currentHealth -= amount;
             _currentHealth = Mathf.Max(_currentHealth, 0f);
-
             OnDamageAction?.Invoke(amount, _currentHealth);
-            
+
             if (_currentHealth <= 0f)
                 OnDeathAction?.Invoke();
 
             TryInvokeReachedAction();
         }
-        
+
+        // Adds a custom callback when HP reaches a certain value.
         public void AddHPAction(float amount, EABLHealthAction action)
         {
             if (!_onHpReached.TryGetValue(amount, out var list))
@@ -46,10 +48,10 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
                 list = new List<EABLHealthAction>();
                 _onHpReached[amount] = list;
             }
-
             list.Add(action);
         }
-        
+
+        // Invokes registered HP-based actions when thresholds are reached.
         private void TryInvokeReachedAction()
         {
             var keys = _onHpReached.Keys.ToList();
@@ -57,52 +59,22 @@ namespace _EABL.Scripts.Gameplay.Controls.Health
             for (int i = 0; i < keys.Count; i++)
             {
                 var hp = keys[i];
-                
                 if (_currentHealth <= hp)
                 {
-                    for (var index = 0; index < _onHpReached[hp].Count; index++)
+                    foreach (var action in _onHpReached[hp].ToList())
                     {
-                        var action = _onHpReached[hp][index];
                         action.Invoke();
-
                         if (action.IsOnce)
-                        {
                             _onHpReached[hp].Remove(action);
-                        }
                     }
 
                     if (!_onHpReached[hp].Any())
-                    {
                         _onHpReached.Remove(hp);
-                    }
                 }
             }
         }
 
         public float GetHP() => _currentHealth;
         public float GetPercentage() => _currentHealth / _maxHealth;
-        
     }
-
-    public struct EABLHealthAction : IEquatable<EABLHealthAction>
-    {
-        public readonly Action Callback;
-        public readonly bool IsOnce;
-        public EABLHealthAction(Action callback, bool isOnce = true)
-        {
-            Callback = callback;
-            IsOnce = isOnce;
-        }
-        public void Invoke() => Callback?.Invoke();
-
-        public bool Equals(EABLHealthAction other)
-            => Callback == other.Callback && IsOnce == other.IsOnce;
-
-        public override bool Equals(object obj)
-            => obj is EABLHealthAction other && Equals(other);
-
-        public override int GetHashCode()
-            => HashCode.Combine(Callback, IsOnce);
-    }
-} 
-    
+}

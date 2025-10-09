@@ -5,6 +5,8 @@ using EABL.Core;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
+    // Base class for all boss phases.
+    // Handles the timing and order of actions in a phase.
     public abstract class EABLBaseBossPhase : IEABLBossPhase
     {
         protected readonly string PhaseName;
@@ -22,6 +24,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             this._loopActions = loopActions;
         }
 
+        // Called every frame to execute the next action in the sequence.
         public void Tick(float deltaTime)
         {
             if (OrderedActions.Count == 0) return;
@@ -34,15 +37,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
                 EABLDebug.Log($"[BossPhase] {PhaseName}: Executed action #{_currentActionIndex}");
 
                 _timer = 0f;
-
                 _currentActionIndex++;
 
                 if (_currentActionIndex >= OrderedActions.Count)
                 {
-                    if (_loopActions)
-                        _currentActionIndex = 0;
-                    else
-                        _currentActionIndex = OrderedActions.Count - 1; // Stay on last
+                    _currentActionIndex = _loopActions ? 0 : OrderedActions.Count - 1;
                 }
             }
         }

@@ -1,13 +1,9 @@
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
-    /// <summary>
-    /// Interface for boss behavior phases. Each phase should implement its own Tick logic.
-    /// </summary>
+    // Interface for all boss phases.
+    // Each phase defines its own behavior that updates over time.
     public interface IEABLBossPhase
     {
-        /// <summary>
-        /// Called every frame to update phase behavior.
-        /// </summary>
         void Tick(float deltaTime);
     }
 }

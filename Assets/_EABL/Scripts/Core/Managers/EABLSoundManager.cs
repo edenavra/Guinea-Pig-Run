@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Core.Managers
 {
+    // Manages playback of all in-game sounds and music.
+    // Uses AudioConfigs from a ScriptableObject for easy setup.
     public class EABLSoundManager
     {
         private EABLAudioSettings _settings;
@@ -13,41 +15,29 @@ namespace _EABL.Scripts.Core.Managers
 
         public void Init()
         {
+            _settings = Resources.Load<EABLAudioSettings>("AudioSettings");
             if (_settings == null)
             {
-                _settings = Resources.Load<EABLAudioSettings>("AudioSettings");
-                if (_settings == null)
-                {
-                    EABLDebug.LogError("[SoundManager] AudioSettings is missing and not found in Resources/Audio/AudioSettings_Global");
-                    return;
-                }
+                EABLDebug.LogError("[SoundManager] Missing AudioSettings file!");
+                return;
             }
+
             _configs = new Dictionary<string, EABLAudioConfig>();
-            if (_settings != null && _settings.audioConfigs != null)
+            foreach (var raw in _settings.audioConfigs)
             {
-                foreach (var raw in _settings.audioConfigs)
-                {
-                    if (raw == null) continue;
-
-                    var key = (raw.name ?? string.Empty).Trim();
-                    if (string.IsNullOrEmpty(key))
-                        continue;
-
-                    if (!_configs.ContainsKey(key))
-                        _configs.Add(key, raw);
-                }
+                if (raw == null) continue;
+                var key = (raw.name ?? string.Empty).Trim();
+                if (string.IsNullOrEmpty(key) || _configs.ContainsKey(key)) continue;
+                _configs.Add(key, raw);
             }
+
             if (_configs.Count == 0)
-            {
-                EABLDebug.LogWarning("[SoundManager] No AudioConfigs found in settings.");
-            }
+                EABLDebug.LogWarning("[SoundManager] No audio configs found.");
             else
-            {
-                var keys = string.Join(", ", _configs.Keys);
-                EABLDebug.Log($"[SoundManager] Loaded { _configs.Count } audio entries: { keys }");
-            }
+                EABLDebug.Log($"[SoundManager] Loaded {_configs.Count} sounds.");
         }
 
+        // Plays a sound by name at a given position.
         public void PlaySound(string audioName, Transform spawnTransform, float customVolume = -1f)
         {
             if (!_configs.TryGetValue(audioName, out var config))
@@ -56,36 +46,32 @@ namespace _EABL.Scripts.Core.Managers
                 return;
             }
 
-            var wrapper =  EABLCoreManager.Instance.SpawnManager.GenericPool.Get<EABLAudioSourceWrapper>("AudioSourceWrapper");
+            var wrapper = EABLCoreManager.Instance.SpawnManager.GenericPool.Get<EABLAudioSourceWrapper>("AudioSourceWrapper");
             if (wrapper == null)
             {
                 EABLDebug.LogError("[SoundManager] Failed to get AudioSourceWrapper from pool!");
                 return;
             }
-            if (spawnTransform == null)
-            {
-                wrapper.transform.position = Vector3.zero;
-            }
-            else
-            {
-                wrapper.transform.position = spawnTransform.position;
-            }
+
+            wrapper.transform.position = spawnTransform ? spawnTransform.position : Vector3.zero;
             float finalVolume = customVolume >= 0f ? customVolume : config.volume;
             wrapper.Play(config.clip, finalVolume, config.loop);
-            
+
             if (!_activeWrappers.Contains(wrapper))
                 _activeWrappers.Add(wrapper);
         }
 
+        // Returns a finished sound back to the pool.
         public void ReturnSound(EABLAudioSourceWrapper wrapper)
         {
             if (wrapper == null) return;
-
             if (_activeWrappers.Contains(wrapper))
                 _activeWrappers.Remove(wrapper);
+
             EABLCoreManager.Instance.SpawnManager.GenericPool.Return("AudioSourceWrapper", wrapper);
         }
-        
+
+        // Stops all currently playing sounds.
         public void StopAllSounds()
         {
             for (int i = _activeWrappers.Count - 1; i >= 0; i--)
@@ -98,6 +84,6 @@ namespace _EABL.Scripts.Core.Managers
                 }
             }
             _activeWrappers.Clear();
-        } 
+        }
     }
 }

@@ -4,14 +4,15 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
+    // Base class for all guns (player and boss).
+    // Handles fire rate and projectile spawning logic.
     public abstract class EABLBaseGun : EABLBaseMono
     {
         [SerializeField] protected EABLProjectileType projectileType;
         [SerializeField] protected float fireRate = 1f;
-        
         private float _fireTimer;
 
-        protected virtual void Update() 
+        protected virtual void Update()
         {
             _fireTimer += Time.deltaTime;
             if (_fireTimer >= fireRate && CanShoot())
@@ -32,6 +33,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
                 EABLDebug.LogWarning($"{name}: Tried to fire but target is null.");
                 return;
             }
+
             var bullet = Manager.SpawnManager.GenericPool.Get<EABLBaseProjectile>(projectileType + "Projectile");
             if (bullet == null)
             {
@@ -44,10 +46,9 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
             bullet.FlyTowardsEnemy(target);
             OnAfterFire();
         }
-        
+
         protected virtual void OnAfterFire() { }
         protected abstract bool CanShoot();
         protected abstract Transform GetTarget();
-        
     }
 }

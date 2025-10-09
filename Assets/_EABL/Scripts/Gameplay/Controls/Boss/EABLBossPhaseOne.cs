@@ -2,6 +2,7 @@ using System;
 
 namespace _EABL.Scripts.Gameplay.Controls.Boss
 {
+    // Phase 1 – the boss stays still and shoots carrots at the player.
     public class EABLBossPhaseOne : EABLBaseBossPhase
     {
         public EABLBossPhaseOne(Action stopMoving, Action shootCarrot)

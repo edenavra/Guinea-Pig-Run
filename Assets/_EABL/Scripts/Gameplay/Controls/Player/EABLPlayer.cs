@@ -6,6 +6,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 {
     public class EABLPlayer : EABLBaseMono
     {
+        // Main player controller: movement, animations, and speed boosts.
         [SerializeField] private float speed;
         private float _baseSpeed;
 

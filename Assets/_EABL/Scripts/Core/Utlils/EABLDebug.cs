@@ -4,6 +4,8 @@ using Debug = UnityEngine.Debug;
 
 namespace EABL.Core
 {
+    // Custom lightweight debug class for conditional logging.
+    // Logs are only shown if LOGS_ENABLE is defined.
     public class EABLDebug
     {
         [Conditional("LOGS_ENABLE")]
@@ -15,7 +17,7 @@ namespace EABL.Core
         [Conditional("LOGS_ENABLE")]
         public static void LogException(object message)
         {
-            Debug.LogException(new Exception("EABL LogException: " + message.ToString()));
+            Debug.LogException(new Exception("EABL LogException: " + message));
         }
 
         [Conditional("LOGS_ENABLE")]
@@ -23,6 +25,7 @@ namespace EABL.Core
         {
             Debug.LogError("EABL LogError: " + message);
         }
+
         [Conditional("LOGS_ENABLE")]
         public static void LogWarning(object message)
         {

@@ -10,11 +10,18 @@ using UnityEngine.UI;
 
 namespace _EABL.Scripts.Core.Loaders
 {
+    // Handles the loading process of the game:
+    // initializes core systems, shows a loading bar, and loads the gameplay scene.
     public class EABLGameLoader : EABLBaseMono
     {
+        [Header("UI")]
         [SerializeField] private Slider loadingBar;
+        
+        [Header("Settings")]
         [SerializeField] private float fillSpeed = 2f;
 
+        // Called when the loader scene starts.
+        // Initializes systems and begins loading the next scene.
         private void Start()
         {
             TryCreateEventSystem();
@@ -28,6 +35,9 @@ namespace _EABL.Scripts.Core.Loaders
                 StartCoroutine(LoadNextSceneAsync());
             });
         }
+
+        // Makes sure there’s an EventSystem in the scene.
+        // If not, creates one from Resources/UI/EventSystem.
         private void TryCreateEventSystem()
         {
             if (FindFirstObjectByType<EventSystem>() != null)
@@ -45,7 +55,9 @@ namespace _EABL.Scripts.Core.Loaders
             DontDestroyOnLoad(es);
             es.SetActive(true); 
         }
-        
+
+        // Ensures there’s a global AudioListener available.
+        // If not, loads it from Resources/System/GlobalAudio.
         private void EnsureGlobalAudioListener()
         {
             if (FindFirstObjectByType<AudioListener>() != null)
@@ -63,7 +75,9 @@ namespace _EABL.Scripts.Core.Loaders
             DontDestroyOnLoad(ga);
             ga.SetActive(true);
         }
-        
+
+        // Loads the gameplay scene asynchronously while showing a progress bar.
+        // Smoothly fills the bar, activates the scene, and spawns the level setup.
         private IEnumerator LoadNextSceneAsync()
         {
             yield return null;
@@ -95,7 +109,8 @@ namespace _EABL.Scripts.Core.Loaders
 
             SceneManager.UnloadSceneAsync("Loading");
         }
-        
+
+        // Updates the loading bar until a given progress is reached.
         private IEnumerator UpdateLoadingBarUntil(AsyncOperation operation, float maxProgress)
         {
             while (operation.progress < maxProgress)

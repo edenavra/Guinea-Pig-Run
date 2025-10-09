@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Enemy
 {
+    // Handles the behavior of animal-type enemies.
+    // Can move randomly, damage the player, and react to collisions.
     public class EABLAnimalEnemy : EABLBaseMono
     {
         public enum AnimalState { Idle, Aggressive }
@@ -14,7 +16,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         [SerializeField] private float damageToPlayer = 10f;
         [SerializeField] private bool rotateTransformToDirection = false;
 
-        [Header("Animation Params (Animator)")]
+        [Header("Animation Params")]
         [SerializeField] private string speedParam = "Speed";
         [SerializeField] private string frontParam = "Front";
         [SerializeField] private float speedEpsilon = 0.01f;
@@ -22,18 +24,15 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private AnimalState _state = AnimalState.Idle;
         private Vector2 _moveDirection = Vector2.right;
         private Vector2 _lastNonZeroMoveDir = Vector2.down; 
-
-        // Animation
         private Animator _anim;
         private SpriteRenderer _sr;
 
         private void Awake()
         {
             _anim = GetComponent<Animator>();
-            _sr = GetComponentInChildren<SpriteRenderer>(); 
-            if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+            _sr = GetComponentInChildren<SpriteRenderer>() ?? GetComponent<SpriteRenderer>();
         }
-        
+
         private void OnEnable()
         {
             _state = AnimalState.Idle;
@@ -42,12 +41,11 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             UpdateVisuals();
             Activate();
         }
+
         private void OnDisable()
         {
             if (_state == AnimalState.Aggressive && Manager.SpawnManager.EnemyProvider != null)
-            {
                 Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
-            }
         }
 
         private void Update()
@@ -60,17 +58,15 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             }
 #endif
             if (_state == AnimalState.Aggressive)
-            {
                 Move();
-            }
 
-            UpdateVisuals(); 
+            UpdateVisuals();
         }
 
+        // Activates the enemy and registers it in the EnemyProvider.
         public void Activate()
         {
-            if (_state == AnimalState.Aggressive)
-                return;
+            if (_state == AnimalState.Aggressive) return;
 
             _state = AnimalState.Aggressive;
             _moveDirection = GetRandomDirection();
@@ -83,41 +79,30 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             transform.position += (Vector3)_moveDirection * moveSpeed * Time.deltaTime;
 
             if (rotateTransformToDirection && _moveDirection.sqrMagnitude > speedEpsilon)
-            {
-                transform.up = _moveDirection; 
-            }
+                transform.up = _moveDirection;
         }
 
+        // Updates animation and sprite direction based on movement.
         private void UpdateVisuals()
         {
             float currentSpeed = (_state == AnimalState.Aggressive) ? _moveDirection.magnitude * moveSpeed : 0f;
-            if (_anim != null)
-            {
-                _anim.SetFloat(speedParam, currentSpeed);
-            }
+            _anim?.SetFloat(speedParam, currentSpeed);
 
             Vector2 dir = _moveDirection.sqrMagnitude > speedEpsilon ? _moveDirection : _lastNonZeroMoveDir;
             if (_moveDirection.sqrMagnitude > speedEpsilon)
                 _lastNonZeroMoveDir = _moveDirection;
 
             bool isFront = dir.y < 0f;
-            if (_anim != null)
-            {
-                _anim.SetBool(frontParam, isFront);
-            }
+            _anim?.SetBool(frontParam, isFront);
 
-            if (_sr != null)
-            {
-                if (Mathf.Abs(dir.x) > 0.001f)
-                    _sr.flipX = dir.x < 0f;
-            }
+            if (_sr != null && Mathf.Abs(dir.x) > 0.001f)
+                _sr.flipX = dir.x < 0f;
         }
 
         private Vector2 GetRandomDirection()
         {
             float angle = Random.Range(0f, 360f);
-            float angleRad = angle * Mathf.Deg2Rad;
-            return new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
+            return new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)).normalized;
         }
 
         private void OnCollisionEnter2D(Collision2D collision)
@@ -130,6 +115,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 ChangeDirectionOnWallHit();
         }
 
+        // Changes movement direction after hitting walls or obstacles.
         private void ChangeDirectionOnWallHit()
         {
             Vector2 newDir = -_moveDirection;
@@ -140,8 +126,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
                 Vector2 toPlayer = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
                 float steer = Mathf.Clamp(Vector2.SignedAngle(newDir, toPlayer), -10f, 10f);
                 float angle = Vector2.SignedAngle(Vector2.right, newDir) + steer;
-                float angleRad = angle * Mathf.Deg2Rad;
-                newDir = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)).normalized;
+                newDir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)).normalized;
             }
 
             _moveDirection = newDir;
@@ -162,11 +147,10 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
         private void OnDestroy()
         {
             if (_state == AnimalState.Aggressive && Manager.SpawnManager.EnemyProvider != null)
-            {
                 Manager.SpawnManager.EnemyProvider.RemoveEnemy(transform);
-            }
         }
-        
+
+        // Resets enemy health and position and returns it to the pool.
         public void ResetEnemy()
         {
             GetComponent<EABLEnemyHitBox>()?.ResetHealth();
@@ -174,6 +158,5 @@ namespace _EABL.Scripts.Gameplay.Controls.Enemy
             Manager.SpawnManager.EnemyProvider?.RemoveEnemy(transform);
             Manager.SpawnManager.GenericPool.Return("AnimalEnemy", this);
         }
-
     }
 }

@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Sounds
 {
+    // Wrapper for Unity’s AudioSource that integrates with the SoundManager.
+    // Returns itself to the sound pool when playback ends.
     [RequireComponent(typeof(AudioSource))]
     public class EABLAudioSourceWrapper : EABLBaseMono
     {
@@ -23,6 +25,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Sounds
             }
         }
 
+        // Plays the given clip with custom settings.
         public void Play(AudioClip clip, float volume, bool loop)
         {
             _audioSource.clip = clip;
@@ -32,10 +35,12 @@ namespace _EABL.Scripts.Gameplay.Controls.Sounds
             _isPlaying = true;
         }
 
+        // Resets the AudioSource and stops playback.
         public void Reset()
         {
-            if(_audioSource == null)
+            if (_audioSource == null)
                 return;
+
             if (_audioSource.isPlaying)
                 _audioSource.Stop();
 

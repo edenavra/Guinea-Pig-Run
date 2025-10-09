@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// ScriptableObject that stores level setup and spawn positions.
+// Used by the loader and spawn manager to build each level.
 [CreateAssetMenu(fileName = "LevelConfig", menuName = "Configs/LevelConfig")]
 public class LevelConfig : ScriptableObject
 {

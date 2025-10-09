@@ -6,34 +6,32 @@ using UnityEngine.UI;
 
 namespace _EABL.Scripts.Gameplay.Controls.Health
 {
+    // Connects a health bar (Slider) to the health system.
+    // Updates the UI whenever health changes.
     public class EABLHealthUI : EABLBaseMono
     {
         [SerializeField] private Slider hpSlider;
         private EABLHealth _health;
-        
+
         private IEnumerator Start()
         {
             yield return new WaitForSeconds(0.2f);
-            
+
             var healthHandler = GetComponentInParent<EABLHealthHandlerBase>();
             if (healthHandler == null)
             {
                 EABLDebug.LogError("EABLHealthUI couldn't find a health handler in parent.");
                 yield break;
             }
-            
-            _health = healthHandler.GetHealth();
 
-            if (hpSlider == null)
-            {
-                hpSlider = GetComponentInChildren<Slider>();
-            }
-            
+            _health = healthHandler.GetHealth();
+            hpSlider ??= GetComponentInChildren<Slider>();
+
             _health.OnDamageAction += UpdateUI;
             _health.OnHealAction += UpdateUI;
             _health.OnDeathAction += () => UpdateUI(0, 0);
             _health.OnHealthInitialized += () => UpdateUI(0, _health.GetHP());
-            
+
             UpdateUI(0, _health.GetHP());
         }
 

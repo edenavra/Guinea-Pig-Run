@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.Sounds
 {
+    // ScriptableObject that stores all game audio configurations.
     [CreateAssetMenu(fileName = "AudioSettings", menuName = "Configs/AudioSettings")]
     public class EABLAudioSettings : ScriptableObject
     {

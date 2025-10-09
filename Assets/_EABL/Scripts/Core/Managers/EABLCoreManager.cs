@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Core.Managers
 {
+    // The central manager that initializes and holds references
+    // to all other core managers (event, sound, spawn, game state).
     public class EABLCoreManager
     {
         public static EABLCoreManager Instance { get; private set; }
@@ -18,6 +20,7 @@ namespace _EABL.Scripts.Core.Managers
             Instance = this;
         }
 
+        // Initializes all core managers and sets them up for the game.
         public void LoadManagers(Action onComplete)
         {
             var existingCore = GameObject.Find("CoreManagers");
@@ -26,6 +29,7 @@ namespace _EABL.Scripts.Core.Managers
                 EABLDebug.Log("[CoreManager] Destroying old CoreManagers");
                 UnityEngine.Object.Destroy(existingCore);
             }
+
             EABLDebug.Log("[CoreManager] Init Managers");
 
             EventManager = new EABLEventManager();
@@ -38,6 +42,5 @@ namespace _EABL.Scripts.Core.Managers
 
             onComplete?.Invoke();
         }
-        
     }
 }

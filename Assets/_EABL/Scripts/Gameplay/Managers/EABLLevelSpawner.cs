@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 namespace _EABL.Scripts.Gameplay.Managers
 {
+    // Handles spawning and setup of the entire level:
+    // player, boss, environment, and interactable objects.
     public class EABLLevelSpawner
     {
         private readonly Scene _targetScene;
@@ -21,6 +23,7 @@ namespace _EABL.Scripts.Gameplay.Managers
             _activate = activate;
         }
 
+        // Instantiates a prefab by key and assigns it to the scene.
         private GameObject Spawn(string key, Vector3 pos)
         {
             var prefab = Resources.Load<GameObject>(key);
@@ -28,11 +31,12 @@ namespace _EABL.Scripts.Gameplay.Managers
 
             var obj = Object.Instantiate(prefab, pos, Quaternion.identity);
             SceneManager.MoveGameObjectToScene(obj, _targetScene);
-            obj.SetActive(_activate); 
+            obj.SetActive(_activate);
             _spawnedObjects.Add(obj);
             return obj;
         }
 
+        // Spawns all level components according to the given configuration.
         public List<GameObject> SpawnLevel(LevelConfig config)
         {
             _spawnManager.CurrentLevelConfig = config;
@@ -48,7 +52,7 @@ namespace _EABL.Scripts.Gameplay.Managers
             if (player != null)
                 EABLCoreManager.Instance.EventManager.InvokeEvent(EABLEventName.OnPlayerSpawned, player);
 
-            // Boss
+            // Boss setup
             var boss = Spawn(config.bossKey, config.bossSpawn);
             if (boss != null)
             {
@@ -71,11 +75,9 @@ namespace _EABL.Scripts.Gameplay.Managers
             // UI
             Spawn(config.uiKey, Vector3.zero);
 
-            // Water
+            // Water and Hay power-ups
             foreach (var pos in config.waterSpawnPoints)
                 Spawn(config.waterKey, pos);
-
-            // Hay
             foreach (var pos in config.haySpawnPoints)
                 Spawn(config.hayKey, pos);
 

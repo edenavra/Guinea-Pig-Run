@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace _EABL.Scripts.Gameplay.Controls.UI
 {
+    // Controls the main in-game UI panels (Game Over, Victory).
+    // Listens to events and activates UI accordingly.
     public class EABLGameUI : EABLBaseMono
     {
         [SerializeField] private GameObject gameOverPanel;
@@ -15,6 +17,7 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
             Manager.EventManager.AddListener(EABLEventName.OnVictory, OnBossDeath);
             Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
         }
+
         private void OnDisable()
         {
             Manager.EventManager.RemoveListener(EABLEventName.OnGameOver, OnPlayerDeath);
@@ -40,6 +43,7 @@ namespace _EABL.Scripts.Gameplay.Controls.UI
             EABLDebug.Log("Victory UI Activated");
         }
 
+        // Called when the player presses "Play Again" on the UI.
         public void OnPlayAgainPressed()
         {
             Manager.GameStateManager.RestartGame();

@@ -2,30 +2,27 @@ using System.Collections;
 using _EABL.Scripts.Core.BaseMono;
 using EABL.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 {
+    // Base projectile logic: movement, lifetime, and returning to the pool.
     public abstract class EABLBaseProjectile : EABLBaseMono, IEABLBaseProjectile
     {
         [SerializeField] private float speed = 5f;
         [SerializeField] private float lifeTime = 5f;
-        
+
         private Transform _target;
         private Coroutine _flyRoutine;
         private string _poolKey;
-        
+
         public Vector2 Direction { get; private set; }
         public EABLProjectileType ProjectileType { get; private set; }
-        protected virtual void OnEnable()
-        {
-            Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
-        }
 
-        protected virtual void OnDisable()
-        {
+        protected virtual void OnEnable() =>
+            Manager.EventManager.AddListener(EABLEventName.OnGameReset, OnGameReset);
+
+        protected virtual void OnDisable() =>
             Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, OnGameReset);
-        }
 
         public void Setup(EABLProjectileType projectileType)
         {
@@ -33,6 +30,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
             _poolKey = $"{projectileType}Projectile";
         }
 
+        // Starts moving the projectile toward the given target.
         public void FlyTowardsEnemy(Transform target)
         {
             if (target == null)
@@ -40,10 +38,9 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
                 EABLDebug.LogWarning($"{name}: Cannot fly, target is null.");
                 return;
             }
-            
+
             _target = target;
             SetInitialDirection();
-
             _flyRoutine = StartCoroutine(FlyCoroutine());
             Invoke(nameof(ReturnToPool), lifeTime);
         }
@@ -69,19 +66,16 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
             transform.position += transform.up * speed * Time.deltaTime;
         }
 
+        // Returns the projectile to the pool.
         protected internal void ReturnToPool()
         {
-            if (_flyRoutine != null) StopCoroutine(_flyRoutine);
+            if (_flyRoutine != null)
+                StopCoroutine(_flyRoutine);
+
             Manager.SpawnManager.GenericPool.Return(_poolKey, this);
         }
-        
-        private void OnGameReset(object obj)
-        {
-            ReturnToPool();
-        }
 
+        private void OnGameReset(object obj) => ReturnToPool();
         protected abstract void OnTriggerEnter2D(Collider2D collision);
     }
-    
-    
 }

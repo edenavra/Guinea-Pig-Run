@@ -5,6 +5,7 @@ using EABL.Core;
 
 namespace _EABL.Scripts.Core.Managers
 {
+    // Handles object pooling for efficient reuse of frequently spawned prefabs.
     public class EABLGenericPoolManager
     {
         private class PoolData
@@ -16,18 +17,17 @@ namespace _EABL.Scripts.Core.Managers
 
         private readonly Dictionary<string, PoolData> _pools = new();
         private readonly string _resourceRoot;
-
         private readonly Transform _globalPoolRoot;
 
         public EABLGenericPoolManager(string resourceRoot)
         {
             _resourceRoot = resourceRoot;
-
             var rootGO = new GameObject("Pools");
             Object.DontDestroyOnLoad(rootGO);
             _globalPoolRoot = rootGO.transform;
         }
 
+        // Gets an object from the pool or instantiates a new one if needed.
         public T Get<T>(string prefabName) where T : EABLBaseMono
         {
             if (!_pools.TryGetValue(prefabName, out var poolData))
@@ -35,19 +35,14 @@ namespace _EABL.Scripts.Core.Managers
                 var prefab = Resources.Load<T>($"{_resourceRoot}{prefabName}");
                 if (prefab == null)
                 {
-                    EABLDebug.LogWarning($"[GenericPool] Prefab not found at path: {_resourceRoot}{prefabName}");
+                    EABLDebug.LogWarning($"[GenericPool] Prefab not found: {_resourceRoot}{prefabName}");
                     return null;
                 }
 
                 var poolGO = new GameObject($"Pool_{prefabName}");
                 poolGO.transform.SetParent(_globalPoolRoot);
 
-                poolData = new PoolData
-                {
-                    Prefab = prefab,
-                    PoolParent = poolGO.transform
-                };
-
+                poolData = new PoolData { Prefab = prefab, PoolParent = poolGO.transform };
                 _pools[prefabName] = poolData;
             }
 
@@ -62,11 +57,12 @@ namespace _EABL.Scripts.Core.Managers
             return newInstance as T;
         }
 
+        // Returns an object to its pool for reuse.
         public void Return(string prefabName, MonoBehaviour instance)
         {
             if (!_pools.TryGetValue(prefabName, out var poolData))
             {
-                EABLDebug.LogWarning($"[GenericPool] Trying to return unknown prefab: {prefabName}");
+                EABLDebug.LogWarning($"[GenericPool] Unknown prefab: {prefabName}");
                 Object.Destroy(instance.gameObject);
                 return;
             }
