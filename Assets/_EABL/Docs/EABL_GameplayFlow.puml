@@ -1,0 +1,183 @@
+@startuml
+title "EABL Gameplay Architecture - UML Class Diagram"
+
+skinparam backgroundColor #FFFFFF
+skinparam class {
+    BackgroundColor #F9F9F9
+    BorderColor #555555
+    FontColor #000000
+}
+skinparam interface {
+    BackgroundColor #EAF3FF
+    BorderColor #555555
+    FontColor #000000
+}
+skinparam arrow {
+    Color #444444
+    FontColor #333333
+}
+skinparam titleFontColor #333333
+skinparam titleFontSize 18
+
+' === INTERFACES ===
+interface IEABLBossPhase {
+    +Tick(float deltaTime)
+}
+
+' === CORE HEALTH SYSTEM ===
+class EABLHealth {
+    +InitializeHealth(int)
+    +ReduceLife(float)
+    +AddHPAction(float, EABLHealthAction)
+    +OnDamageAction
+    +OnDeathAction
+}
+class EABLHealthAction {
+    +Callback : Action
+    +IsOnce : bool
+    +Invoke()
+}
+abstract class EABLHealthHandlerBase {
+    -Health : EABLHealth
+    +TakeDamage(float)
+    +GetHealth() : EABLHealth
+}
+class EABLHealthUI {
+    +UpdateUI(float, float)
+}
+
+EABLHealthHandlerBase --> EABLHealth : uses
+EABLHealthUI --> EABLHealth : observes
+
+' === BOSS SYSTEM ===
+abstract class EABLBaseBossPhase {
+    #PhaseName : string
+    +Tick(float)
+}
+class EABLBossPhaseOne
+class EABLBossPhaseTwo
+class EABLBossPhaseThree
+
+class EABLBoss {
+    +TakeDamage(float)
+    +SetReferences(Transform, Transform, Transform)
+    +SwitchPhase(int)
+    +OnHitAnimationEnd()
+    +CanShoot() : bool
+}
+class EABLBossGun {
+    +SetTarget(Transform)
+    +Fire()
+}
+class EABLCarrotProjectile {
+    +OnTriggerEnter2D(Collider2D)
+}
+
+EABLBaseBossPhase <|-- EABLBossPhaseOne
+EABLBaseBossPhase <|-- EABLBossPhaseTwo
+EABLBaseBossPhase <|-- EABLBossPhaseThree
+IEABLBossPhase <|.. EABLBaseBossPhase
+EABLBoss --> EABLBossGun : controls >
+EABLBossGun --> EABLCarrotProjectile : shoots >
+EABLCarrotProjectile --> EABLPlayerHitBox : damages >
+
+EABLBoss --> EABLHealth : has >
+EABLBoss --> EABLBaseBossPhase : runs >
+EABLBoss --> EABLHealthUI : updates >
+
+' === PLAYER SYSTEM ===
+class EABLPlayer {
+    +BoostSpeed(float, float)
+    +IsStatic : bool
+    +ForceShowCurrentModel()
+}
+class EABLPlayerGun {
+    +AddHay(int)
+    +GetTarget() : Transform
+}
+class EABLPlayerHitBox {
+    +OnHitAnimationEnd()
+}
+class EABLHayProjectile {
+    +OnTriggerEnter2D(Collider2D)
+}
+
+EABLPlayer --> EABLPlayerGun : owns >
+EABLPlayerGun --> EABLHayProjectile : shoots >
+EABLHayProjectile --> EABLBoss : damages >
+EABLHayProjectile --> EABLEnemyHitBox : damages >
+EABLPlayerHitBox --> EABLHealth : tracks >
+
+EABLPlayer --> EABLHealthUI : updates >
+
+' === POWERUPS ===
+class EABLHay {
+    +OnTriggerEnter2D(Collider2D)
+    +OnTriggerExit2D(Collider2D)
+}
+class EABLWater {
+    +OnTriggerEnter2D(Collider2D)
+}
+
+EABLHay --> EABLPlayerGun : givesAmmo >
+EABLWater --> EABLPlayer : boostsSpeed >
+
+' === ENEMIES ===
+class EABLAnimalEnemy {
+    +TakeDamage(float)
+}
+class EABLEnemyHitBox {
+    +TakeDamage(float)
+}
+class EABLEnemySpawner {
+    +StartSpawning()
+    +StopSpawning()
+}
+
+EABLEnemySpawner --> EABLAnimalEnemy : spawns >
+EABLAnimalEnemy --> EABLEnemyHitBox : contains >
+EABLEnemyHitBox --> EABLHealth : uses >
+
+' === MANAGERS & PROVIDERS ===
+class EABLEnemiesProvider {
+    +GetNearestEnemy(Vector3)
+    +AddEnemy(Transform)
+}
+class EABLSpawnManager {
+    +CreateSpawner()
+    +EnemyProvider : EABLEnemiesProvider
+}
+class EABLGameStateManager {
+    +RestartGame()
+}
+class EABLSoundManager {
+    +PlaySound(string)
+}
+class EABLEventManager {
+    +InvokeEvent(string, object)
+}
+class EABLCoreManager {
+    +EventManager : EABLEventManager
+    +SoundManager : EABLSoundManager
+    +SpawnManager : EABLSpawnManager
+    +GameStateManager : EABLGameStateManager
+}
+class EABLGameUI {
+    +OnPlayAgainPressed()
+}
+class EABLLevelSpawner {
+    +SpawnLevel(LevelConfig)
+}
+
+EABLCoreManager --> EABLEventManager : manages >
+EABLCoreManager --> EABLSpawnManager : manages >
+EABLCoreManager --> EABLSoundManager : manages >
+EABLCoreManager --> EABLGameStateManager : manages >
+
+EABLSpawnManager --> EABLEnemiesProvider : uses >
+EABLGameStateManager --> EABLGameUI : updates >
+
+EABLPlayerHitBox --> EABLEventManager : OnPlayerDeath >
+EABLBoss --> EABLEventManager : OnBossDeath >
+
+@enduml
