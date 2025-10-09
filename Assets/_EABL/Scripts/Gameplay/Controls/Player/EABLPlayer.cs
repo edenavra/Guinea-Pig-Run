@@ -24,7 +24,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         private Vector3 _direction;
         private EABLPlayerGun _gun;
         public bool IsStatic => _direction == Vector3.zero;
-        public bool IsHitLocked { get; private set; } = false;
+        public bool IsHitLocked { get; internal set; } = false;
         private void Start()
         {
             // Animation param hashes

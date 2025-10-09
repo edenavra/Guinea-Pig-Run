@@ -7,9 +7,9 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         public EABLBossPhaseTwo(Action walkToBarn, Action openBarn, Action spawnAnimals)
             : base("Phase 2", 1f, loopActions: false) 
         {
-            orderedActions.Add(walkToBarn);
-            orderedActions.Add(openBarn);
-            orderedActions.Add(spawnAnimals);
+            OrderedActions.Add(walkToBarn);
+            OrderedActions.Add(openBarn);
+            OrderedActions.Add(spawnAnimals);
         }
     }
 }

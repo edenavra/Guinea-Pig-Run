@@ -19,7 +19,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
         }
         protected override bool CanShoot()
         {
-            return hayAmmo > 0 && _player.IsStatic;
+            return hayAmmo > 0 && _player.IsStatic && (_player.gameObject.GetComponentInChildren<EABLPlayerHitBox>().GetHealth().GetHP() > 0);
         }
         protected override void OnAfterFire()
         {

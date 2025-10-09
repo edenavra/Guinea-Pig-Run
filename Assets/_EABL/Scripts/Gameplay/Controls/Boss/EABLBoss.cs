@@ -54,6 +54,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
             _destinationSetter = GetComponent<AIDestinationSetter>();
 
             Manager.SpawnManager.EnemyProvider.AddEnemy(transform);
+            Manager.SpawnManager.EnemyProvider.BossTransform = transform;
 
             if (_aiPath != null) _aiPath.canMove = false;
             if (_destinationSetter != null) _destinationSetter.enabled = false;

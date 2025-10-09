@@ -9,6 +9,7 @@ namespace _EABL.Scripts.Gameplay.Providers
     public class EABLEnemiesProvider : EABLBaseMono
     {
         private List<Transform> _enemies = new List<Transform>();
+        public Transform BossTransform { get; set; }
         void Awake()
         {
             Manager.SpawnManager.EnemyProvider = this;
@@ -21,7 +22,6 @@ namespace _EABL.Scripts.Gameplay.Providers
             {
                 return null;
             }
-            //_enemies = _enemies.Where(enemy => enemy != null).ToList();
             return _enemies
                 .OrderBy(enemy => Vector3.Distance(position, enemy.position))
                 .FirstOrDefault();

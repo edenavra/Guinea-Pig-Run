@@ -7,7 +7,7 @@ namespace _EABL.Scripts.Core.Managers
 {
     public class EABLGameStateManager : IDisposable
     {
-        public EABLGameState CurrentState { get; private set; }
+        private EABLGameState CurrentState { get; set; }
         private Transform _soundTransform;
         public void Init(Transform soundTransform)
         {

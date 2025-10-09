@@ -7,8 +7,8 @@ namespace _EABL.Scripts.Gameplay.Controls.Boss
         public EABLBossPhaseThree(Action stopSpawnLoop, Action followPlayer)
             : base("Phase 3", 0.5f, loopActions: true)
         {
-            orderedActions.Add(stopSpawnLoop);
-            orderedActions.Add(followPlayer);
+            OrderedActions.Add(stopSpawnLoop);
+            OrderedActions.Add(followPlayer);
         }
     }
 }

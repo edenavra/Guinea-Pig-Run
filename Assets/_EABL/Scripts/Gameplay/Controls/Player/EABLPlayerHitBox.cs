@@ -1,6 +1,7 @@
 using _EABL.Scripts.Gameplay.Controls.Health;
 using EABL.Core;
 using UnityEngine;
+using DG.Tweening;
 
 namespace _EABL.Scripts.Gameplay.Controls.Player
 {
@@ -55,8 +56,7 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
 
             Health.OnDeathAction += () =>
             {
-                Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
-                EABLDebug.Log("Player is dead");
+                PlayDeathAnimation();
             };
         }
 
@@ -94,5 +94,33 @@ namespace _EABL.Scripts.Gameplay.Controls.Player
             }
             return false;
         }
+        
+        private void PlayDeathAnimation()
+        {
+            if (_player == null || _player.transform == null) return;
+            if (Manager?.SpawnManager.EnemyProvider?.BossTransform == null) return;
+
+            Transform boss = Manager.SpawnManager.EnemyProvider.BossTransform;
+
+            _player.IsHitLocked = true;
+            _player.enabled = false;
+            var component = _player.GetComponent<Rigidbody2D>();
+            if (component != null) component.simulated = false;
+
+            _player.transform.DOJump(boss.position, 2f, 1, 1.2f)
+                .SetEase(Ease.InOutQuad)
+                .OnComplete(() =>
+                {
+                    _player.transform.DOScale(Vector3.zero, 0.4f)
+                        .SetEase(Ease.InBack)
+                        .OnComplete(() =>
+                        {
+                            _player.gameObject.SetActive(false);
+                            Manager.EventManager.InvokeEvent(EABLEventName.OnPlayerDeath, this);
+                            EABLDebug.Log("Player is dead");
+                        });
+                });
+        }
+
     }
 }
