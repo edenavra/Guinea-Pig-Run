@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/_EABL/Scenes/Loading.unity
     guid: c50ecde1c8b374c07a1bfe50ddfe49d6
   - enabled: 0
-    path: Assets/Scenes/GameLevel.unity
+    path: Assets/Scenes/Scene.unity
     guid: de89fd4a014d24a66b240ca4fe123a52
   - enabled: 1
     path: Assets/_EABL/Scenes/Game.unity
