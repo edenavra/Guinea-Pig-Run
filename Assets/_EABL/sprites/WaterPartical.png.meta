@@ -547,7 +547,24 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      WaterPartical_0: -8079608415562791658
+      WaterPartical_1: 2758895768987284198
+      WaterPartical_10: 297690930695106330
+      WaterPartical_11: 3051208435741923070
+      WaterPartical_12: -103732654959302235
+      WaterPartical_13: 8396373808138443050
+      WaterPartical_14: -7598437858036935995
+      WaterPartical_15: -1798483271258731705
+      WaterPartical_16: -8556881998378576509
+      WaterPartical_2: 2170593694821796098
+      WaterPartical_3: -7794675102232735906
+      WaterPartical_4: 3081275620874506769
+      WaterPartical_5: 4503489420048494151
+      WaterPartical_6: 4785642724067304460
+      WaterPartical_7: -8964108549951350004
+      WaterPartical_8: 2002223119371418840
+      WaterPartical_9: -231496277311820996
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
