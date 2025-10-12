@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace Core
+namespace _EABL.Scripts.Editor
 {
     public static class LogDefineSymbolToggleTool
     {

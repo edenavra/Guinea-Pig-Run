@@ -14,6 +14,7 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         private Transform _target;
         private Coroutine _flyRoutine;
         private string _poolKey;
+        private float _initialLifeTime;
 
         public Vector2 Direction { get; private set; }
         public EABLProjectileType ProjectileType { get; private set; }
@@ -23,6 +24,11 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
 
         protected virtual void OnDisable() =>
             Manager.EventManager.RemoveListener(EABLEventName.OnGameReset, OnGameReset);
+        
+        private void Awake()
+        {
+            _initialLifeTime = lifeTime;
+        }
 
         public void Setup(EABLProjectileType projectileType)
         {
@@ -71,7 +77,8 @@ namespace _EABL.Scripts.Gameplay.Controls.GunAndProjectiles
         {
             if (_flyRoutine != null)
                 StopCoroutine(_flyRoutine);
-
+            
+            lifeTime = _initialLifeTime;
             Manager.SpawnManager.GenericPool.Return(_poolKey, this);
         }
 

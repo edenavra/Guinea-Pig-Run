@@ -663,10 +663,6 @@ MonoBehaviour:
   animator: {fileID: 5025452413660758116}
   hitTrigger: Hit
   facingParam: Facing
-  allowedSourceLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  allowedSourceTags: []
 --- !u!95 &5025452413660758116
 Animator:
   serializedVersion: 7

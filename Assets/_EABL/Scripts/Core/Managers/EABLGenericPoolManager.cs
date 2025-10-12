@@ -10,8 +10,8 @@ namespace _EABL.Scripts.Core.Managers
     {
         private class PoolData
         {
-            public Queue<MonoBehaviour> Pool = new();
-            public MonoBehaviour Prefab;
+            public Queue<EABLBaseMono> Pool = new();
+            public EABLBaseMono Prefab;
             public Transform PoolParent;
         }
 
@@ -58,7 +58,7 @@ namespace _EABL.Scripts.Core.Managers
         }
 
         // Returns an object to its pool for reuse.
-        public void Return(string prefabName, MonoBehaviour instance)
+        public void Return(string prefabName, EABLBaseMono instance)
         {
             if (!_pools.TryGetValue(prefabName, out var poolData))
             {
