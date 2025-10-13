@@ -8,6 +8,7 @@ Well, wonder no more — because it’s *terrifying*.
 In **Guinea Pig Run**, you play as an innocent, sleepy guinea pig who just wants to nap…  
 but a determined little girl has declared you her new best friend.  
 Run, dodge, and fire hay bullets to survive her unstoppable affection.
+
 ---
 
 ## 🔗 Links
