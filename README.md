@@ -15,7 +15,7 @@ Run, dodge, and fire hay bullets to survive her unstoppable affection.
 
 - 🎮 [Play the Game](https://edenavra.itch.io/guinea-pig-run)
 - 📹 [Gameplay Video](https://youtu.be/J5Na6o_aocA)
-- 💻 [Code Explanation Video](https://youtu.be/cuXwpjD0t4I)
+- 💻 [Code Review Video](https://youtu.be/cuXwpjD0t4I)
 - 🧾 [UML Diagram](Assets/_EABL/Docs/EABL_GameplayFlow-EABL_Gameplay_Architecture___UML_Class_Diagram.png)
 
 ---
