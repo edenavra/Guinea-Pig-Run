@@ -131,3 +131,10 @@ The following UML diagram provides an overview of the **main gameplay systems** 
 
 ![EABL Gameplay Architecture – UML Class Diagram](Assets/_EABL/Docs/EABL_GameplayFlow-EABL_Gameplay_Architecture___UML_Class_Diagram.png)
 
+---
+
+## 💡 Notes
+
+- Developed in Unity 2D with C#
+- Created within the Department of Visual Communication at Bezalel Academy of Arts and Design, in collaboration with The Hebrew University of Jerusalem
+
